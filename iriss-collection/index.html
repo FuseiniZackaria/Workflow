@@ -1,0 +1,303 @@
+<title>Iriss Collection Orders</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* Layout: phone-first column. Photo mosaic hero, sticky category chips, two-column product grid, bottom cart bar opening a checkout sheet. */
+:root{
+  --bg:#f7f4fb; --surface:#ffffff; --ink:#1f1a2b; --muted:#6f6882; --line:#e5dff0;
+  --accent:#6a2fc4; --accent-ink:#ffffff; --accent-soft:#ece3fa; --wa:#1a9e55;
+  --font-display:"Syne","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15111d; --surface:#201a2d; --ink:#f4effb; --muted:#b2a8c8; --line:#35294b;
+  --accent:#b58cff; --accent-ink:#1a0b33; --accent-soft:#33264f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15111d; --surface:#201a2d; --ink:#f4effb; --muted:#b2a8c8; --line:#35294b;
+  --accent:#b58cff; --accent-ink:#1a0b33; --accent-soft:#33264f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--font-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 120px}
+.wrap{max-width:680px;margin:0 auto}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.hero{position:relative;margin-top:16px;border-radius:18px;overflow:hidden;min-height:260px;display:flex;align-items:flex-end;color:#fff;background:#2b1646}
+.mosaic{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.mosaic div{background-size:cover;background-position:center}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,10,40,.05) 15%,rgba(24,10,40,.88))}
+.hero .in{position:relative;z-index:1;padding:18px;width:100%}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:58px;height:58px;border-radius:50%;border:2px solid #fff;object-fit:cover;flex:none;background:#fff}
+h1{font:800 29px/1.05 var(--font-display);margin:0;letter-spacing:-.01em}
+.sub{margin:2px 0 0;font-size:13.5px;color:rgba(255,255,255,.88)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;font-size:13px}
+.notice{margin:14px 0 0;font-size:13px;color:var(--muted)}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);margin:16px -16px 0;padding:8px 16px;
+  display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:500}
+nav button:hover{border-color:var(--accent)}
+
+section{padding-top:24px;scroll-margin-top:64px}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h2{font:800 22px var(--font-display);margin:0}
+.from{color:var(--muted);font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+@media (min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--accent-soft)}
+.card .b{padding:10px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font:700 14px/1.25 var(--font-body)}
+.price{font-weight:800;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:6px;align-items:center;margin-top:auto}
+select{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 6px}
+.add{border:0;background:var(--accent);color:var(--accent-ink);border-radius:8px;height:36px;padding:0 14px;cursor:pointer;font-weight:700}
+
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:var(--bg);border-top:1px solid var(--line)}
+#bar button{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:680px;margin:0 auto;border:0;border-radius:12px;
+  background:var(--accent);color:var(--accent-ink);padding:14px 18px;font-weight:700;font-size:16px;cursor:pointer}
+#bar button:disabled{background:var(--line);color:var(--muted);cursor:default}
+
+#sheet{position:fixed;inset:0;z-index:30;background:rgba(10,5,20,.6);display:flex;align-items:flex-end;justify-content:center}
+.panel{background:var(--bg);width:100%;max-width:680px;max-height:92%;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.panel h2{display:flex;justify-content:space-between;align-items:center}
+.x{background:var(--surface);border:1px solid var(--line);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px}
+.line{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none}
+.line .nm{min-width:0;flex:1}
+.line small{display:block;color:var(--muted)}
+.step{display:flex;align-items:center;gap:2px}
+.step button{border:1px solid var(--line);background:var(--surface);width:32px;height:32px;border-radius:8px;font-size:18px;cursor:pointer}
+.step b{min-width:24px;text-align:center;font-variant-numeric:tabular-nums}
+.sum{display:flex;justify-content:space-between;padding:8px 0;color:var(--muted)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;padding:8px 0 4px}
+label{display:block;font-weight:500;font-size:13.5px;margin:12px 0 4px}
+input[type=text],input[type=tel],textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 12px}
+textarea{min-height:70px;resize:vertical}
+.err{color:#d6336c;font-size:13px;min-height:18px;margin:8px 0 0}
+.send{display:block;text-align:center;text-decoration:none;background:var(--wa);color:#fff;border-radius:12px;padding:14px;font-weight:700;font-size:16px;margin-top:10px}
+.alt{display:block;width:100%;margin-top:8px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px;cursor:pointer}
+.small{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+.empty{color:var(--muted);padding:18px 0;text-align:center}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="hero">
+      <div class="mosaic" aria-hidden="true">
+        <div style="background-image:url(images/v3_01.jpg)"></div>
+        <div style="background-image:url(images/v2_01.jpg)"></div>
+        <div style="background-image:url(images/v1_02.jpg)"></div>
+        <div style="background-image:url(images/v8_02.jpg)"></div>
+      </div>
+      <div class="in">
+        <div class="brand">
+          <img class="logo" src="images/logo.jpg" alt="Iriss Collection logo">
+          <div>
+            <h1>Iriss Collection</h1>
+            <p class="sub">Ladies' fashion: dresses, jeans, shoes and more</p>
+          </div>
+        </div>
+        <ul class="chips">
+          <li>Free delivery nationwide, Ghana</li>
+          <li>WhatsApp: <span id="phoneShown"></span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="notice">Choose your items and size, tap <b>View order</b>, and send it to us on WhatsApp. We reply to confirm your order. Please no scam: confirm details on our WhatsApp number only.</p>
+  </header>
+
+  <nav id="tabs" aria-label="Categories"></nav>
+  <main id="menu"></main>
+</div>
+
+<div id="bar"><button id="openCart" type="button" disabled><span id="barLeft">Your order is empty</span><span id="barRight"></span></button></div>
+
+<div id="sheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <h2 id="sheetTitle">Your order <button class="x" id="closeCart" type="button" aria-label="Close">×</button></h2>
+    <div id="lines"></div>
+    <div class="sum"><span>Delivery</span><span>Free</span></div>
+    <div class="total"><span>Total</span><span id="grand" class="price"></span></div>
+
+    <label for="cName">Your name</label>
+    <input id="cName" type="text" autocomplete="name" placeholder="e.g. Ama">
+    <label for="cPhone">Your phone number</label>
+    <input id="cPhone" type="tel" autocomplete="tel" placeholder="e.g. 024 123 4567">
+    <label for="cAddr">Delivery town and landmark</label>
+    <textarea id="cAddr" placeholder="e.g. Kasoa, near the market, blue gate"></textarea>
+    <label for="cNote">Note (optional)</label>
+    <input id="cNote" type="text" placeholder="e.g. second choice of colour">
+
+    <p class="err" id="err" role="alert"></p>
+    <a class="send" id="send" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a>
+    <button class="alt" id="copy" type="button">Copy order text</button>
+    <p class="small">The WhatsApp button opens a chat with Iriss Collection (<span id="phoneShown2"></span>) with your order already typed. Press send there to place it. If it does not open, copy the order text and message that number.</p>
+  </div>
+</div>
+
+<script>
+/* ===== EDIT HERE =====
+   PHONE_INTL: WhatsApp number, country code first, no plus or spaces (Ghana = 233, drop the leading 0).
+   Prices (GH₵) and photos come from her TikTok videos. Sizes are assumptions: change them to what she stocks. */
+var PHONE_INTL = "233202841878";
+var PHONE_LOCAL = "020 284 1878";
+var CURRENCY = "GH₵";
+var CLOTHES = ["S","M","L","XL","XXL"];
+var SHOES = ["37","38","39","40","41","42","43","44"];
+var MENU = [
+  {cat:"Dresses", price:100, sizes:CLOTHES, items:[
+    {id:"dr1", name:"Red Smocked Dress", img:"v3_01"},
+    {id:"dr2", name:"Purple Smocked Dress", img:"v3_02"},
+    {id:"dr3", name:"Mint Floral Dress", img:"v3_03"},
+    {id:"dr4", name:"Purple Floral Dress", img:"v3_04"}]},
+  {cat:"Jeans", price:140, sizes:CLOTHES, items:[
+    {id:"jn1", name:"Ripped Wide-Leg Jeans, Dark", img:"v1_01"},
+    {id:"jn2", name:"Wide-Leg Jeans, Medium Wash", img:"v1_02"},
+    {id:"jn3", name:"Distressed Jeans, Light Wash", img:"v1_03"},
+    {id:"jn4", name:"Distressed Jeans, Stone Wash", img:"v1_04"}]},
+  {cat:"Tops", price:80, sizes:CLOTHES, items:[
+    {id:"tp1", name:"Butterfly Bustier Top, Blue", img:"v4_01"},
+    {id:"tp2", name:"Polka Dot and Floral Bustier", img:"v4_02"},
+    {id:"tp3", name:"Butterfly Crop Top, White", img:"v4_03"},
+    {id:"tp4", name:"Butterfly Bustier, Neon Mix", img:"v4_04"}]},
+  {cat:"Tracksuits", price:170, sizes:CLOTHES, items:[
+    {id:"ts1", name:"Two-Piece Tracksuit, White and Gold", img:"v8_01"},
+    {id:"ts2", name:"Two-Piece Tracksuit, White and Teal", img:"v8_02"},
+    {id:"ts3", name:"Two-Piece Tracksuit, Pink", img:"v8_03"},
+    {id:"ts4", name:"Two-Piece Tracksuit, Olive", img:"v8_04"}]},
+  {cat:"Heels", price:140, sizes:SHOES, items:[
+    {id:"hl1", name:"Red Butterfly Lace-Up Heels", img:"v2_01"},
+    {id:"hl2", name:"Rose Gold Strappy Heels", img:"v2_03"},
+    {id:"hl3", name:"Pink Bow Mule Heels", img:"v2_04"}]},
+  {cat:"Slides", price:120, sizes:SHOES, items:[
+    {id:"sl1", name:"Pink Flower Slides", img:"v5_01"},
+    {id:"sl2", name:"Pink Cork Sandals", img:"v5_03"},
+    {id:"sl3", name:"Pink Strap Slides", img:"v5_04"}]},
+  {cat:"Shoes", price:250, sizes:SHOES, items:[
+    {id:"sh1", name:"Navy Platform Boots", img:"v7_01"},
+    {id:"sh2", name:"Tan Leopard Lace-Ups", img:"v7_02"},
+    {id:"sh3", name:"Brown Platform Lace-Ups", img:"v7_04"}]}
+];
+/* ===== END EDIT ===== */
+
+var cart = {}; // "id|size" -> qty
+var $ = function(id){return document.getElementById(id)};
+function money(n){return CURRENCY+" "+n.toLocaleString("en-GH")}
+var flat = {};
+MENU.forEach(function(c){c.items.forEach(function(it){flat[it.id]={name:it.name,img:it.img,price:c.price}})});
+try{var sv=JSON.parse(localStorage.getItem("iriss-cart")||"{}"); if(sv&&typeof sv==="object") cart=sv}catch(e){}
+Object.keys(cart).forEach(function(k){if(!flat[k.split("|")[0]]) delete cart[k]});
+function persist(){try{localStorage.setItem("iriss-cart",JSON.stringify(cart))}catch(e){}}
+
+function entries(){return Object.keys(cart).filter(function(k){return cart[k]>0}).map(function(k){
+  var p=k.split("|"), it=flat[p[0]]; return {k:k,q:cart[k],size:p[1],it:it}})}
+function total(){return entries().reduce(function(s,e){return s+e.q*e.it.price},0)}
+function count(){return entries().reduce(function(s,e){return s+e.q},0)}
+
+function buildMenu(){
+  var tabs=$("tabs"), menu=$("menu");
+  MENU.forEach(function(c,ci){
+    var b=document.createElement("button"); b.type="button"; b.textContent=c.cat;
+    b.onclick=function(){$("cat"+ci).scrollIntoView({behavior:"smooth",block:"start"})}; tabs.appendChild(b);
+    var s=document.createElement("section"); s.id="cat"+ci;
+    s.innerHTML='<div class="hd"><h2></h2><span class="from"></span></div><div class="grid"></div>';
+    s.querySelector("h2").textContent=c.cat; s.querySelector(".from").textContent=money(c.price)+" each";
+    var g=s.querySelector(".grid");
+    c.items.forEach(function(it){
+      var d=document.createElement("div"); d.className="card";
+      d.innerHTML='<img loading="lazy" alt=""><div class="b"><h3></h3><span class="price"></span><div class="row"><select aria-label="Size"></select><button class="add" type="button">Add</button></div></div>';
+      var im=d.querySelector("img"); im.src="images/"+it.img+".jpg"; im.alt=it.name;
+      d.querySelector("h3").textContent=it.name; d.querySelector(".price").textContent=money(c.price);
+      var sel=d.querySelector("select");
+      var ph=document.createElement("option"); ph.value=""; ph.textContent="Size"; sel.appendChild(ph);
+      c.sizes.forEach(function(z){var o=document.createElement("option"); o.value=z; o.textContent=(c.sizes===SHOES?"Size ":"")+z; sel.appendChild(o)});
+      var btn=d.querySelector(".add");
+      btn.onclick=function(){
+        if(!sel.value){sel.focus(); sel.style.borderColor="#d6336c"; return}
+        sel.style.borderColor=""; change(it.id+"|"+sel.value,1);
+        btn.textContent="Added ✓"; setTimeout(function(){btn.textContent="Add"},900);
+      };
+      g.appendChild(d);
+    });
+    menu.appendChild(s);
+  });
+}
+function change(k,d){cart[k]=Math.max(0,(cart[k]||0)+d); if(!cart[k]) delete cart[k]; persist(); render()}
+function render(){
+  var n=count();
+  $("openCart").disabled=n===0;
+  $("barLeft").textContent=n?("View order · "+n+(n===1?" item":" items")):"Your order is empty";
+  $("barRight").textContent=n?money(total()):"";
+  if(!$("sheet").hidden) renderSheet();
+}
+function renderSheet(){
+  var box=$("lines"); box.innerHTML="";
+  var es=entries();
+  if(!es.length){closeSheet(); return}
+  es.forEach(function(e){
+    var r=document.createElement("div"); r.className="line";
+    r.innerHTML='<img alt=""><div class="nm"><span></span><small></small></div><div class="step"><button type="button" aria-label="Remove one">−</button><b></b><button type="button" aria-label="Add one">+</button></div>';
+    r.querySelector("img").src="images/"+e.it.img+".jpg";
+    r.querySelector(".nm span").textContent=e.it.name;
+    r.querySelector("small").textContent="Size "+e.size+" · "+money(e.q*e.it.price);
+    r.querySelector("b").textContent=e.q;
+    var bs=r.querySelectorAll("button"); bs[0].onclick=function(){change(e.k,-1)}; bs[1].onclick=function(){change(e.k,1)};
+    box.appendChild(r);
+  });
+  $("grand").textContent=money(total());
+  updateLink();
+}
+function orderText(){
+  var L=["*New order – Iriss Collection*",""];
+  entries().forEach(function(e){L.push("• "+e.q+" × "+e.it.name+" (Size "+e.size+") – "+money(e.q*e.it.price))});
+  L.push("","*Total: "+money(total())+"* (free delivery)","");
+  L.push("Name: "+$("cName").value.trim());
+  L.push("Phone: "+$("cPhone").value.trim());
+  L.push("Delivery: "+$("cAddr").value.trim());
+  var note=$("cNote").value.trim(); if(note) L.push("Note: "+note);
+  L.push("","Please confirm availability. Thank you!");
+  return L.join("\n");
+}
+function problem(){
+  if(!count()) return "Add at least one item.";
+  if(!$("cName").value.trim()) return "Enter your name.";
+  if($("cPhone").value.replace(/\D/g,"").length<9) return "Enter a phone number we can reach.";
+  if(!$("cAddr").value.trim()) return "Enter your delivery town and landmark.";
+  return "";
+}
+function updateLink(){$("send").href="https://wa.me/"+PHONE_INTL+"?text="+encodeURIComponent(orderText())}
+function openSheet(){$("sheet").hidden=false; renderSheet()}
+function closeSheet(){$("sheet").hidden=true}
+
+buildMenu();
+$("phoneShown").textContent=PHONE_LOCAL; $("phoneShown2").textContent=PHONE_LOCAL;
+$("openCart").onclick=openSheet; $("closeCart").onclick=closeSheet;
+$("sheet").onclick=function(e){if(e.target===$("sheet")) closeSheet()};
+["cName","cPhone","cAddr","cNote"].forEach(function(id){
+  try{var v=localStorage.getItem("iriss-"+id); if(v) $(id).value=v}catch(e){}
+  $(id).addEventListener("input",function(){
+    try{ if(id!=="cNote") localStorage.setItem("iriss-"+id,$(id).value) }catch(e){}
+    $("err").textContent=""; updateLink();
+  });
+});
+$("send").addEventListener("click",function(ev){
+  var p=problem(); if(p){ev.preventDefault(); $("err").textContent=p; return}
+  updateLink();
+});
+$("copy").onclick=function(){
+  var p=problem(); if(p){$("err").textContent=p; return}
+  var t=orderText(), b=$("copy");
+  function ok(){b.textContent="Copied. Paste it into WhatsApp."}
+  function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();
+    try{document.execCommand("copy");ok()}catch(e){b.textContent="Copy failed. Select the text manually."}document.body.removeChild(a)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
+};
+document.addEventListener("keydown",function(e){if(e.key==="Escape") closeSheet()});
+render();
+</script>
