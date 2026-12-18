@@ -2,6 +2,16 @@
 
 React + TypeScript + Tailwind CSS + Supabase (Postgres, Auth, Storage) + Lucide icons.
 
+## Run in VS Code (first time)
+1. Install **Node.js 20 or newer** from https://nodejs.org (LTS).
+2. Unzip this folder, then in VS Code: **File → Open Folder…** and choose `streams-medic-and-supply`.
+3. Open the terminal (**Terminal → New Terminal**) and run:
+   ```bash
+   npm install
+   npm run dev
+   ```
+4. Open the address it prints (http://localhost:5173). The admin is at http://localhost:5173/admin (demo login shown on the page).
+
 ## Run locally
 ```bash
 npm install

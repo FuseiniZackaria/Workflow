@@ -16,6 +16,12 @@ export const useAuth = () => useContext(Ctx)
 export const DEMO_EMAIL = 'admin@demo.local'
 export const DEMO_PASSWORD = 'demo1234'
 
+let demoMem = false
+function demoFlag(set?: boolean): boolean {
+  if (set !== undefined) { demoMem = set; try { set ? sessionStorage.setItem('streams_demo_admin', '1') : sessionStorage.removeItem('streams_demo_admin') } catch { /* ignore */ } }
+  try { return demoMem || Boolean(sessionStorage.getItem('streams_demo_admin')) } catch { return demoMem }
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true)
   const [email, setEmail] = useState<string | null>(null)
@@ -23,7 +29,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!supabase) {
-      if (sessionStorage.getItem('streams_demo_admin')) { setEmail(DEMO_EMAIL); setRole('admin') }
+      if (demoFlag()) { setEmail(DEMO_EMAIL); setRole('admin') }
       setLoading(false)
       return
     }
@@ -45,13 +51,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signIn = async (e: string, p: string) => {
     if (isDemo) {
       if (e.trim().toLowerCase() !== DEMO_EMAIL || p !== DEMO_PASSWORD) throw new Error('Invalid email or password.')
-      sessionStorage.setItem('streams_demo_admin', '1'); setEmail(DEMO_EMAIL); setRole('admin'); return
+      demoFlag(true); setEmail(DEMO_EMAIL); setRole('admin'); return
     }
     const { error } = await supabase!.auth.signInWithPassword({ email: e.trim(), password: p })
     if (error) throw new Error('Invalid email or password.')
   }
   const signOut = async () => {
-    if (isDemo) sessionStorage.removeItem('streams_demo_admin')
+    if (isDemo) demoFlag(false)
     else await supabase!.auth.signOut()
     setEmail(null); setRole(null)
   }

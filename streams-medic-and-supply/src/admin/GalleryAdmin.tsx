@@ -4,7 +4,7 @@ import { newId, remove, upsert } from '../lib/db'
 import { useTable } from '../lib/hooks'
 import type { GalleryItem } from '../lib/types'
 import { Spinner } from '../components/ui'
-import { F, ImageField, Modal, Toolbar, useToast } from './kit'
+import { F, ImageField, Modal, Toolbar, useToast, ask } from './kit'
 
 export default function GalleryAdmin() {
   const { data, loading, reload } = useTable('gallery', false)
@@ -18,7 +18,7 @@ export default function GalleryAdmin() {
     try { await upsert('gallery', edit); setEdit(null); reload(); show('Gallery item saved') } catch (x) { show((x as Error).message, 'err') }
   }
   async function del(g: GalleryItem) {
-    if (!confirm('Remove this item from the gallery?')) return
+    if (!(await ask('Remove this item from the gallery?'))) return
     try { await remove('gallery', g.id); reload(); show('Removed') } catch (x) { show((x as Error).message, 'err') }
   }
   if (loading) return <Spinner />

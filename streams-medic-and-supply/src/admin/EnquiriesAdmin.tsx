@@ -5,7 +5,7 @@ import { useAuth } from '../lib/auth'
 import { useTable } from '../lib/hooks'
 import { DIVISION_LABEL, type Division, type Enquiry, type EnquiryStatus } from '../lib/types'
 import { Spinner } from '../components/ui'
-import { Toolbar, useToast } from './kit'
+import { Toolbar, useToast, ask } from './kit'
 
 const STATUSES: EnquiryStatus[] = ['new', 'in_progress', 'resolved', 'closed']
 const label = (s: string) => s.replace('_', ' ').replace(/^\w/, (c) => c.toUpperCase())
@@ -23,7 +23,7 @@ export default function EnquiriesAdmin() {
     try { await upsert('enquiries', { ...e, ...p }); reload() } catch (x) { show((x as Error).message, 'err') }
   }
   async function del(e: Enquiry) {
-    if (!confirm(`Delete the enquiry from ${e.name}?`)) return
+    if (!(await ask(`Delete the enquiry from ${e.name}?`))) return
     try { await remove('enquiries', e.id); reload(); show('Deleted') } catch (x) { show((x as Error).message, 'err') }
   }
   function exportCsv() {

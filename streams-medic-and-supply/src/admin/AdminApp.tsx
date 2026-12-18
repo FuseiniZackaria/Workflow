@@ -4,6 +4,7 @@ import { Boxes, Building2, FolderTree, Image, Inbox, LayoutDashboard, LogOut, Se
 import { DEMO_EMAIL, DEMO_PASSWORD, useAuth } from '../lib/auth'
 import { isDemo, resetDemoData } from '../lib/db'
 import { Spinner, ErrorNote } from '../components/ui'
+import { ask } from './kit'
 import Dashboard from './Dashboard'
 import SettingsAdmin from './SettingsAdmin'
 import ProductsAdmin from './ProductsAdmin'
@@ -58,7 +59,7 @@ function Shell() {
         </nav>
       </aside>
       <main className="min-w-0 flex-1 p-5 md:p-8">
-        {isDemo && <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-300 bg-amber-50 px-4 py-2.5 text-sm text-amber-900"><span><strong>Demo mode:</strong> changes are stored only in this browser.</span><button className="font-semibold underline" onClick={() => { if (confirm('Reset all demo data to the original content?')) { resetDemoData(); location.reload() } }}>Reset demo data</button></div>}
+        {isDemo && <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-300 bg-amber-50 px-4 py-2.5 text-sm text-amber-900"><span><strong>Demo mode:</strong> changes are stored only in this browser.</span><button className="font-semibold underline" onClick={async () => { if (await ask('Reset all demo data to the original content?')) { resetDemoData(); location.reload() } }}>Reset demo data</button></div>}
         <Outlet />
       </main>
     </div>

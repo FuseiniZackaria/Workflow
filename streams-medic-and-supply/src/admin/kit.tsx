@@ -57,3 +57,21 @@ export function useToast() {
   const show = (msg: string, kind: 'ok' | 'err' = 'ok') => { setT({ msg, kind }); setTimeout(() => setT({ msg: '', kind }), 3200) }
   return { toast: <Toast {...t} />, show }
 }
+
+/** In-page confirm dialog (native confirm() is blocked in some embedded/sandboxed contexts). */
+export function ask(message: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    const wrap = document.createElement('div')
+    wrap.setAttribute('role', 'alertdialog'); wrap.setAttribute('aria-modal', 'true')
+    wrap.className = 'fixed inset-0 z-[70] flex items-center justify-center bg-black/50 p-4'
+    const box = document.createElement('div')
+    box.className = 'w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl'
+    const p = document.createElement('p'); p.className = 'text-slate-800'; p.textContent = message
+    const row = document.createElement('div'); row.className = 'mt-5 flex justify-end gap-3'
+    const done = (v: boolean) => { wrap.remove(); resolve(v) }
+    const no = document.createElement('button'); no.className = 'btn btn-outline'; no.textContent = 'Cancel'; no.onclick = () => done(false)
+    const yes = document.createElement('button'); yes.className = 'btn btn-primary'; yes.textContent = 'Confirm'; yes.onclick = () => done(true)
+    row.append(no, yes); box.append(p, row); wrap.append(box); document.body.append(wrap); yes.focus()
+    wrap.addEventListener('keydown', (e) => { if (e.key === 'Escape') done(false) })
+  })
+}

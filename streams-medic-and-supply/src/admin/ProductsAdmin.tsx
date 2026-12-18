@@ -4,7 +4,7 @@ import { newId, remove, upsert } from '../lib/db'
 import { useTable } from '../lib/hooks'
 import { AVAILABILITY_LABEL, type Availability, type Product } from '../lib/types'
 import { Spinner } from '../components/ui'
-import { F, ImageField, Modal, Toolbar, useToast } from './kit'
+import { F, ImageField, Modal, Toolbar, useToast, ask } from './kit'
 
 export default function ProductsAdmin({ division }: { division: 'pharma' | 'poultry' }) {
   const { data, loading, reload } = useTable('products', false)
@@ -21,7 +21,7 @@ export default function ProductsAdmin({ division }: { division: 'pharma' | 'poul
     try { await upsert('products', edit); setEdit(null); reload(); show('Product saved') } catch (x) { show((x as Error).message, 'err') }
   }
   async function del(p: Product) {
-    if (!confirm(`Delete "${p.name}"?`)) return
+    if (!(await ask(`Delete "${p.name}"?`))) return
     try { await remove('products', p.id); reload(); show('Product deleted') } catch (x) { show((x as Error).message, 'err') }
   }
   if (loading) return <Spinner />

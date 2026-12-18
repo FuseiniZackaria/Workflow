@@ -20,16 +20,18 @@ function seed(): DemoStore {
     categories: DEFAULT_CATEGORIES, enquiries: [], settings: DEFAULT_SETTINGS,
   }
 }
+let mem: DemoStore | null = null // fallback when browser storage is unavailable (e.g. sandboxed preview)
 function readStore(): DemoStore {
+  if (mem) return mem
   try {
     const raw = localStorage.getItem(LS)
     if (raw) return { ...seed(), ...JSON.parse(raw) }
-  } catch { /* ignore */ }
+  } catch { /* storage unavailable */ }
   return seed()
 }
 function writeStore(s: DemoStore) {
-  try { localStorage.setItem(LS, JSON.stringify(s)) }
-  catch { throw new Error('Browser storage is full. Remove some uploaded images and try again.') }
+  mem = s
+  try { localStorage.setItem(LS, JSON.stringify(s)) } catch { /* kept in memory for this session */ }
 }
 
 export const newId = () =>
@@ -143,4 +145,4 @@ export async function uploadImage(file: File, folder: string): Promise<string> {
   })
 }
 
-export function resetDemoData() { localStorage.removeItem(LS) }
+export function resetDemoData() { mem = null; try { localStorage.removeItem(LS) } catch { /* ignore */ } }

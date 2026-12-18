@@ -4,7 +4,7 @@ import { newId, remove, upsert } from '../lib/db'
 import { useTable } from '../lib/hooks'
 import { DIVISION_LABEL } from '../lib/types'
 import { Spinner } from '../components/ui'
-import { Toolbar, useToast } from './kit'
+import { Toolbar, useToast, ask } from './kit'
 
 export default function CategoriesAdmin() {
   const { data, loading, reload } = useTable('categories', false)
@@ -16,7 +16,7 @@ export default function CategoriesAdmin() {
     try { await upsert('categories', { id: newId(), division, name: name.trim(), country_code: 'GH' }); setName(''); reload(); show('Category added') } catch (x) { show((x as Error).message, 'err') }
   }
   async function del(id: string) {
-    if (!confirm('Delete this category? Products keep their current category label.')) return
+    if (!(await ask('Delete this category? Products keep their current category label.'))) return
     try { await remove('categories', id); reload() } catch (x) { show((x as Error).message, 'err') }
   }
   if (loading) return <Spinner />

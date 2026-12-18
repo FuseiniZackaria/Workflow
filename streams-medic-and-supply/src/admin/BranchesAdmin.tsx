@@ -4,7 +4,7 @@ import { newId, remove, upsert } from '../lib/db'
 import { useTable } from '../lib/hooks'
 import type { Branch } from '../lib/types'
 import { Spinner } from '../components/ui'
-import { F, ImageField, Modal, Toolbar, useToast } from './kit'
+import { F, ImageField, Modal, Toolbar, useToast, ask } from './kit'
 
 export default function BranchesAdmin() {
   const { data, loading, reload } = useTable('branches', false)
@@ -19,7 +19,7 @@ export default function BranchesAdmin() {
     try { await upsert('branches', row); setEdit(null); reload(); show('Branch saved') } catch (x) { show((x as Error).message, 'err') }
   }
   async function del(b: Branch) {
-    if (!confirm(`Remove branch "${b.name}"?`)) return
+    if (!(await ask(`Remove branch "${b.name}"?`))) return
     try { await remove('branches', b.id); reload(); show('Branch removed') } catch (x) { show((x as Error).message, 'err') }
   }
   const num = (v: string) => (v === '' ? null : Number(v))
