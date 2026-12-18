@@ -40,10 +40,10 @@ npm run build      # production build in dist/
 - Only the public anon key ships to the browser.
 
 ## Editing content (no code)
-`/admin`: company text, mission/vision/values, contact details, founder bio + portrait, pharmaceutical and poultry products, categories, drugstore branches (address, hours, services, map, photo), gallery, and enquiry tracking (filter by division, status, notes, CSV export).
+`/admin`: company text, mission/vision/values, contact details, founder bio + portrait, drugstore and poultry products, categories, drugstore branches (address, hours, services, map, photo), gallery, and enquiry tracking (filter by division, status, notes, CSV export).
 
 ## Placeholders to replace
-Branch details, head-office address, email, social links, registration/licence note, founder portrait (pick one in Admin → Company & content), pharmaceutical catalogue. Nothing has been invented; empty areas show clearly labelled placeholders.
+Branch details, head-office address, email, social links, registration/licence note, founder portrait (pick one in Admin → Company & content), drugstore product catalogue. Nothing has been invented; empty areas show clearly labelled placeholders.
 
 ## International readiness
 `countries` table plus `country_code` on products, branches and categories; per-country currency and regulatory notes can be stored. The site does not claim international operations.

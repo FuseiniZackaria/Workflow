@@ -1,17 +1,12 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Egg, Pill, Store } from 'lucide-react'
+import { ArrowRight, Egg, Store } from 'lucide-react'
 import { useSettings } from '../lib/hooks'
 import { Heading, Section } from '../components/ui'
 
 export const DIVISIONS = [
   {
-    key: 'pharma', to: '/pharmaceuticals', icon: Pill, name: 'Pharmaceuticals & Medical Supplies', short: 'Streams Pharmaceuticals and Medical Supplies',
-    text: 'Pharmaceutical wholesale and retail, medical supplies and consumables, and supply to hospitals, clinics, pharmacies and other healthcare businesses.',
-    image: '',
-  },
-  {
     key: 'drugstores', to: '/drugstores', icon: Store, name: 'Streams Drugstores', short: 'Streams Drugstores',
-    text: 'A network of retail drugstore branches serving local communities, with a branch directory, opening hours and directions to every location.',
+    text: 'A network of retail drugstore branches serving local communities, with a branch directory, opening hours, directions and a product catalogue.',
     image: '',
   },
   {
@@ -23,7 +18,7 @@ export const DIVISIONS = [
 
 export function DivisionCards() {
   return (
-    <div className="grid gap-6 md:grid-cols-3">
+    <div className="grid gap-6 md:grid-cols-2">
       {DIVISIONS.map((d, i) => (
         <Link key={d.key} to={d.to} style={{ animationDelay: `${i * 90}ms` }} className="reveal card group flex flex-col overflow-hidden transition hover:-translate-y-1.5 hover:shadow-xl">
           <div className="relative h-44 overflow-hidden bg-gradient-to-br from-navy to-navy-light">
@@ -65,7 +60,7 @@ export function Founder({ full = false }: { full?: boolean }) {
           <Heading eyebrow="Meet our founder" title={s.founder_name} />
           <p className="-mt-8 mb-5 font-semibold text-brand-red">{s.founder_title}</p>
           <p className="text-lg leading-relaxed text-slate-600">{s.founder_bio}</p>
-          {full && <p className="mt-4 leading-relaxed text-slate-600">Streams Medic and Supply is a privately owned, owner-led business. Under his leadership the company is organised as a parent company with three divisions: pharmaceuticals and medical supplies, retail drugstores, and poultry agriculture.</p>}
+          {full && <p className="mt-4 leading-relaxed text-slate-600">Streams Medic and Supply is a privately owned, owner-led business. Under his leadership the company is organised as a parent company with two divisions: retail drugstores and poultry agriculture.</p>}
           {!full && <Link to="/about" className="btn btn-navy mt-6">About the company <ArrowRight size={16} /></Link>}
         </div>
       </div>
@@ -73,7 +68,7 @@ export function Founder({ full = false }: { full?: boolean }) {
   )
 }
 
-export function ContactCta({ title = 'Let’s work together', text = 'Hospitals, clinics, pharmacies, retailers and partners are welcome to get in touch about supply, products or partnerships.' }: { title?: string; text?: string }) {
+export function ContactCta({ title = 'Let’s work together', text = 'Customers, retailers and partners are welcome to get in touch about our drugstores, poultry products or partnerships.' }: { title?: string; text?: string }) {
   return (
     <Section tone="navy">
       <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">

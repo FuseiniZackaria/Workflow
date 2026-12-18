@@ -1,11 +1,10 @@
 import { lazy, Suspense } from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import { Spinner } from './components/ui'
 import Home from './pages/Home'
 import About from './pages/About'
 import Divisions from './pages/Divisions'
-import Pharma from './pages/Pharma'
 import Drugstores, { BranchDetail } from './pages/Drugstores'
 import Poultry from './pages/Poultry'
 import Products from './pages/Products'
@@ -23,7 +22,7 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
         <Route path="divisions" element={<Divisions />} />
-        <Route path="pharmaceuticals" element={<Pharma />} />
+        <Route path="pharmaceuticals" element={<Navigate to="/drugstores" replace />} />
         <Route path="drugstores" element={<Drugstores />} />
         <Route path="drugstores/:id" element={<BranchDetail />} />
         <Route path="poultry" element={<Poultry />} />

@@ -41,7 +41,7 @@ function Login() {
 
 const nav = [
   ['/admin', 'Dashboard', LayoutDashboard, true], ['/admin/enquiries', 'Enquiries', Inbox, false],
-  ['/admin/pharma', 'Pharmaceutical products', Boxes, false], ['/admin/branches', 'Drugstore branches', Store, false],
+  ['/admin/drugstore-products', 'Drugstore products', Boxes, false], ['/admin/branches', 'Drugstore branches', Store, false],
   ['/admin/poultry', 'Poultry products', Building2, false], ['/admin/categories', 'Categories', FolderTree, false],
   ['/admin/gallery', 'Gallery', Image, false], ['/admin/settings', 'Company & content', Cog, false],
 ] as const
@@ -78,7 +78,7 @@ export default function AdminApp() {
       <Route element={<Shell />}>
         <Route index element={<Dashboard />} />
         <Route path="enquiries" element={<EnquiriesAdmin />} />
-        <Route path="pharma" element={<ProductsAdmin division="pharma" />} />
+        <Route path="drugstore-products" element={<ProductsAdmin division="drugstores" />} />
         <Route path="poultry" element={<ProductsAdmin division="poultry" />} />
         <Route path="branches" element={<BranchesAdmin />} />
         <Route path="categories" element={<CategoriesAdmin />} />

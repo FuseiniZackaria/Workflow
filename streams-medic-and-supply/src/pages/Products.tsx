@@ -5,10 +5,10 @@ import { Empty, ErrorNote, PageHero, Section, Spinner } from '../components/ui'
 import { ProductCard } from '../components/Cards'
 
 export default function Products() {
-  usePageMeta('Products', 'Browse pharmaceutical, medical supply and poultry products from Streams Medic and Supply.')
+  usePageMeta('Products', 'Browse drugstore and poultry products from Streams Medic and Supply.')
   const { data, loading, error } = useTable('products')
   const cats = useTable('categories', false)
-  const [div, setDiv] = useState<'all' | 'pharma' | 'poultry'>('all')
+  const [div, setDiv] = useState<'all' | 'drugstores' | 'poultry'>('all')
   const [cat, setCat] = useState('all')
   const [q, setQ] = useState('')
   const categoryNames = useMemo(() => [...new Set(cats.data.filter((c) => div === 'all' || c.division === div).map((c) => c.name))], [cats.data, div])
@@ -16,11 +16,11 @@ export default function Products() {
   const tab = (on: boolean) => `rounded-full px-4 py-2 text-sm font-semibold transition ${on ? 'bg-navy text-white' : 'bg-white text-navy ring-1 ring-slate-300 hover:bg-mist'}`
   return (
     <>
-      <PageHero eyebrow="Products" title="Product catalogue" intro="Browse our pharmaceutical, medical supply and poultry products. Send an enquiry on any product and our team will confirm availability." />
+      <PageHero eyebrow="Products" title="Product catalogue" intro="Browse our drugstore and poultry products. Send an enquiry on any product and our team will confirm availability." />
       <Section tone="mist">
         <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Division">
-            {([['all', 'All'], ['pharma', 'Pharmaceuticals & Medical Supplies'], ['poultry', 'Poultry & Agriculture']] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={div === k} className={tab(div === k)} onClick={() => { setDiv(k); setCat('all') }}>{l}</button>)}
+            {([['all', 'All'], ['drugstores', 'Drugstore products'], ['poultry', 'Poultry & Agriculture']] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={div === k} className={tab(div === k)} onClick={() => { setDiv(k); setCat('all') }}>{l}</button>)}
           </div>
           <div className="flex gap-3">
             <select aria-label="Category" className="input !w-48" value={cat} onChange={(e) => setCat(e.target.value)}><option value="all">All categories</option>{categoryNames.map((c) => <option key={c}>{c}</option>)}</select>

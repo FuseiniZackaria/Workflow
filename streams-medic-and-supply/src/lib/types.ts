@@ -1,4 +1,4 @@
-export type Division = 'pharma' | 'drugstores' | 'poultry' | 'general'
+export type Division = 'drugstores' | 'poultry' | 'general'
 export type Availability = 'available' | 'limited' | 'out_of_stock' | 'on_request'
 export type EnquiryStatus = 'new' | 'in_progress' | 'resolved' | 'closed'
 
@@ -32,7 +32,7 @@ export interface Category { id: string; division: Division; name: string; countr
 
 export interface Product {
   id: string
-  division: 'pharma' | 'poultry'
+  division: 'drugstores' | 'poultry'
   category: string
   name: string
   description: string
@@ -95,8 +95,6 @@ export interface TableMap {
 export type TableName = keyof TableMap
 
 export const INTEREST_OPTIONS: { value: string; label: string; division: Division }[] = [
-  { value: 'pharma_wholesale', label: 'Pharmaceutical wholesale', division: 'pharma' },
-  { value: 'medical_supplies', label: 'Medical supplies', division: 'pharma' },
   { value: 'drugstore', label: 'Drugstore enquiries', division: 'drugstores' },
   { value: 'poultry_products', label: 'Poultry products', division: 'poultry' },
   { value: 'egg_supply', label: 'Egg supply', division: 'poultry' },
@@ -105,7 +103,6 @@ export const INTEREST_OPTIONS: { value: string; label: string; division: Divisio
 ]
 
 export const DIVISION_LABEL: Record<Division, string> = {
-  pharma: 'Pharmaceuticals & Medical Supplies',
   drugstores: 'Streams Drugstores',
   poultry: 'Poultry & Agriculture',
   general: 'General',

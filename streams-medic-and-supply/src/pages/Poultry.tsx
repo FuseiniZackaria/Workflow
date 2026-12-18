@@ -19,7 +19,7 @@ export default function Poultry() {
   const items = data.filter((p) => p.division === 'poultry')
   return (
     <>
-      <PageHero eyebrow="Division 3" title="Streams Poultry and Agriculture" intro="Broiler and layer poultry farming, egg production, hygienically packaged chicken and poultry feed, from farm to customer." image="/media/house-1.webp">
+      <PageHero eyebrow="Division 2" title="Streams Poultry and Agriculture" intro="Broiler and layer poultry farming, egg production, hygienically packaged chicken and poultry feed, from farm to customer." image="/media/house-1.webp">
         <Link to="/contact?interest=poultry_products" className="btn btn-primary">Poultry enquiry</Link>
         <Link to="/contact?interest=egg_supply" className="btn btn-ghost-light">Egg supply</Link>
       </PageHero>

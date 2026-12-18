@@ -1,22 +1,24 @@
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Clock, MapPin, Navigation, Phone } from 'lucide-react'
+import { ArrowLeft, Clock, MapPin, Navigation, Phone, ShieldAlert } from 'lucide-react'
 import { telLink, usePageMeta, useTable } from '../lib/hooks'
 import { Empty, Heading, PageHero, Section, Spinner } from '../components/ui'
-import { BranchCard, directionsUrl, mapSrc } from '../components/Cards'
-import { ContactCta } from './shared'
+import { BranchCard, directionsUrl, mapSrc, ProductCard } from '../components/Cards'
+import EnquiryForm from '../components/EnquiryForm'
 
 export default function Drugstores() {
   usePageMeta('Streams Drugstores', 'Find a Streams Drugstore branch: addresses, phone numbers, opening hours and directions.')
   const { data, loading } = useTable('branches')
+  const prods = useTable('products')
+  const items = prods.data.filter((p) => p.division === 'drugstores')
   return (
     <>
-      <PageHero eyebrow="Division 2" title="Streams Drugstores" intro="A growing network of retail drugstore branches, bringing dependable pharmaceutical retail closer to our customers." >
+      <PageHero eyebrow="Division 1" title="Streams Drugstores" intro="A growing network of retail drugstore branches, bringing dependable pharmaceutical retail closer to our customers." >
         <a href="#branches" className="btn btn-primary">Find a branch</a>
-        <Link to="/contact?interest=drugstore" className="btn btn-ghost-light">Drugstore enquiry</Link>
+        <a href="#products" className="btn btn-ghost-light">Our products</a>
       </PageHero>
       <Section>
         <div className="grid gap-10 md:grid-cols-3">
-          {[['Professional retail', 'Every branch carries the Streams standard of quality, hygiene and customer care.'], ['Easy to find', 'Each branch has its own page with address, hours, phone number and a map.'], ['Supplied by Streams', 'Our drugstores are supported by the group’s own pharmaceutical distribution division.']].map(([t, d]) => <div key={t}><h3 className="text-lg font-bold">{t}</h3><p className="mt-2 text-slate-600">{d}</p></div>)}
+          {[['Professional retail', 'Every branch carries the Streams standard of quality, hygiene and customer care.'], ['Easy to find', 'Each branch has its own page with address, hours, phone number and a map.'], ['Products you can ask about', 'Browse our drugstore product catalogue and enquire about availability.']].map(([t, d]) => <div key={t}><h3 className="text-lg font-bold">{t}</h3><p className="mt-2 text-slate-600">{d}</p></div>)}
         </div>
       </Section>
       <Section tone="mist" id="branches">
@@ -25,7 +27,22 @@ export default function Drugstores() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{data.map((b) => <BranchCard key={b.id} b={b} />)}</div>
         ) : <Empty title="Branches coming soon" text="Branch details will appear here shortly." />}
       </Section>
-      <ContactCta title="Questions about a branch?" text="Contact us and we’ll point you to the right Streams Drugstore." />
+      <Section id="products">
+        <Heading eyebrow="Product catalogue" title="Drugstore products" intro="Availability is confirmed by our team on enquiry. Prices are not published online." />
+        {prods.loading ? <Spinner /> : items.length ? (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{items.map((p) => <ProductCard key={p.id} p={p} />)}</div>
+        ) : <Empty title="Catalogue being prepared" text="Our drugstore product catalogue is being updated. Contact us for current availability." cta={{ to: '/contact?interest=drugstore', label: 'Ask about availability' }} />}
+      </Section>
+      <Section tone="mist">
+        <div className="flex gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-6">
+          <ShieldAlert className="mt-1 shrink-0 text-amber-700" size={26} />
+          <div>
+            <h3 className="text-lg font-bold !text-amber-900">Regulatory notice</h3>
+            <p className="mt-2 text-amber-900/90">Pharmaceutical products are regulated in Ghana by the Food and Drugs Authority (FDA) and the Pharmacy Council. This website does not sell medicines online. Prescription-only medicines are supplied only in line with applicable law. Enquiries submitted here are requests for information, not orders.</p>
+          </div>
+        </div>
+        <div className="mx-auto mt-12 max-w-3xl"><Heading center eyebrow="Get in touch" title="Drugstore enquiries" /><EnquiryForm defaultInterest="drugstore" /></div>
+      </Section>
     </>
   )
 }

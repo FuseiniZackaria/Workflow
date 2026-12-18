@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom'
 
 export default function About() {
   const { settings: s } = useSettings()
-  usePageMeta('About Us', 'About Streams Medic and Supply: our mission, vision, values and three business divisions.')
+  usePageMeta('About Us', 'About Streams Medic and Supply: our mission, vision, values and two business divisions.')
   return (
     <>
       <PageHero eyebrow="About Us" title="A diversified Ghanaian business built for the long term" intro={s.description} image="/media/layers.webp" />
@@ -17,8 +17,8 @@ export default function About() {
         </div>
       </Section>
       <Section tone="mist">
-        <Heading eyebrow="What we do" title="One parent company, three divisions" />
-        <div className="grid gap-6 md:grid-cols-3">
+        <Heading eyebrow="What we do" title="One parent company, two divisions" />
+        <div className="grid gap-6 md:grid-cols-2">
           {DIVISIONS.map((d) => (
             <Link key={d.key} to={d.to} className="card p-6 transition hover:-translate-y-1 hover:shadow-lg"><d.icon className="text-brand-red" size={30} /><h3 className="mt-3 text-lg font-bold">{d.name}</h3><p className="mt-2 text-sm text-slate-600">{d.text}</p></Link>
           ))}

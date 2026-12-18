@@ -6,7 +6,7 @@ import { AVAILABILITY_LABEL, type Availability, type Product } from '../lib/type
 import { Spinner } from '../components/ui'
 import { F, ImageField, Modal, Toolbar, useToast, ask } from './kit'
 
-export default function ProductsAdmin({ division }: { division: 'pharma' | 'poultry' }) {
+export default function ProductsAdmin({ division }: { division: 'drugstores' | 'poultry' }) {
   const { data, loading, reload } = useTable('products', false)
   const cats = useTable('categories', false)
   const [edit, setEdit] = useState<Product | null>(null)
@@ -27,8 +27,8 @@ export default function ProductsAdmin({ division }: { division: 'pharma' | 'poul
   if (loading) return <Spinner />
   return (
     <>
-      <Toolbar title={division === 'pharma' ? 'Pharmaceutical products' : 'Poultry products'} count={rows.length} action={<button className="btn btn-primary" onClick={() => setEdit(blank())}><Plus size={16} /> Add product</button>} />
-      {division === 'pharma' && <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">Only list products you have confirmed. Do not add prices or availability you cannot guarantee. Prescription-only medicines must not be offered for online sale.</p>}
+      <Toolbar title={division === 'drugstores' ? 'Drugstore products' : 'Poultry products'} count={rows.length} action={<button className="btn btn-primary" onClick={() => setEdit(blank())}><Plus size={16} /> Add product</button>} />
+      {division === 'drugstores' && <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">Only list products you have confirmed. Do not add prices or availability you cannot guarantee. Prescription-only medicines must not be offered for online sale.</p>}
       <div className="card overflow-x-auto">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="border-b border-slate-200 bg-mist text-xs uppercase tracking-wider text-slate-500"><tr><th className="p-3">Product</th><th>Category</th><th>Availability</th><th>Status</th><th /></tr></thead>

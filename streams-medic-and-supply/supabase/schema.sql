@@ -31,14 +31,14 @@ create table if not exists site_settings (id text primary key, data jsonb not nu
 
 create table if not exists categories (
   id text primary key default gen_random_uuid()::text,
-  division text not null check (division in ('pharma','poultry')),
+  division text not null check (division in ('drugstores','poultry')),
   name text not null,
   country_code text not null default 'GH' references countries(code)
 );
 
 create table if not exists products (
   id text primary key default gen_random_uuid()::text,
-  division text not null check (division in ('pharma','poultry')),
+  division text not null check (division in ('drugstores','poultry')),
   category text not null default '',
   name text not null,
   description text not null default '',
@@ -85,7 +85,7 @@ create table if not exists enquiries (
   phone text not null default '' check (char_length(phone) <= 40),
   organisation text not null default '' check (char_length(organisation) <= 160),
   interest text not null,
-  division text not null check (division in ('pharma','drugstores','poultry','general')),
+  division text not null check (division in ('drugstores','poultry','general')),
   message text not null check (char_length(message) between 10 and 4000),
   status text not null default 'new' check (status in ('new','in_progress','resolved','closed')),
   notes text not null default ''
@@ -130,7 +130,7 @@ create policy "admin delete enquiries" on enquiries for delete using (is_admin()
 
 -- ---------- Seed (editable placeholders, no invented facts) ----------
 insert into categories (id, division, name) values
-  ('cat-1','pharma','Pharmaceuticals'), ('cat-2','pharma','Medical consumables'), ('cat-3','pharma','Medical equipment'),
+  ('cat-1','drugstores','Pharmaceuticals'), ('cat-2','drugstores','Medical consumables'), ('cat-3','drugstores','Medical equipment'),
   ('cat-4','poultry','Dressed chicken'), ('cat-5','poultry','Eggs'), ('cat-6','poultry','Poultry feed')
 on conflict (id) do nothing;
 

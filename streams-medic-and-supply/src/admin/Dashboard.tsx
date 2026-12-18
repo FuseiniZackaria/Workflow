@@ -12,7 +12,7 @@ export default function Dashboard() {
   if (enq.loading) return <Spinner />
   const stats = [
     ['New enquiries', enq.data.filter((e) => e.status === 'new').length, '/admin/enquiries'],
-    ['Pharmaceutical products', prod.data.filter((p) => p.division === 'pharma').length, '/admin/pharma'],
+    ['Drugstore products', prod.data.filter((p) => p.division === 'drugstores').length, '/admin/drugstore-products'],
     ['Poultry products', prod.data.filter((p) => p.division === 'poultry').length, '/admin/poultry'],
     ['Drugstore branches', br.data.length, '/admin/branches'],
     ['Gallery items', gal.data.length, '/admin/gallery'],

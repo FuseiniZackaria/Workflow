@@ -17,13 +17,13 @@ export default function Home() {
           <div className="reveal">
             <p className="eyebrow !text-red-300">A diversified Ghanaian business</p>
             <h1 className="mt-4 text-4xl font-extrabold leading-[1.1] !text-white sm:text-5xl lg:text-6xl">Connecting Healthcare, Supply and Agriculture.</h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-blue-100">Streams Medic and Supply brings together pharmaceutical distribution, retail drugstores, medical supplies and poultry production under one trusted Ghanaian business.</p>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-blue-100">Streams Medic and Supply brings together retail drugstores and poultry production under one trusted Ghanaian business.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/divisions" className="btn btn-primary">Explore our divisions</Link>
               <Link to="/contact" className="btn btn-ghost-light">Make an enquiry</Link>
             </div>
             <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-white/20 pt-6 text-center">
-              {[['1', 'Parent company'], ['3', 'Business divisions'], ['GH', 'Based in Ghana']].map(([n, l]) => (
+              {[['1', 'Parent company'], ['2', 'Business divisions'], ['GH', 'Based in Ghana']].map(([n, l]) => (
                 <div key={l}><dt className="font-display text-3xl font-extrabold">{n}</dt><dd className="text-xs uppercase tracking-wider text-blue-200">{l}</dd></div>
               ))}
             </dl>
@@ -35,7 +35,7 @@ export default function Home() {
                 <img src="/media/layers.webp" alt="Layer hens feeding" className="h-52 w-full rounded-2xl object-cover shadow-2xl" />
                 <div className="flex flex-1 flex-col justify-end rounded-2xl bg-white p-4 text-navy shadow-2xl">
                   <img src="/media/logo.webp" alt="" className="mb-2 h-10 w-auto self-start" />
-                  <p className="text-xs font-semibold leading-snug">Pharmaceuticals · Drugstores · Poultry</p>
+                  <p className="text-xs font-semibold leading-snug">Drugstores · Poultry & Agriculture</p>
                 </div>
               </div>
             </div>
@@ -44,7 +44,7 @@ export default function Home() {
       </section>
 
       <Section>
-        <Heading center eyebrow="One company. Three divisions." title="A parent company with three distinct businesses" intro="Each division has its own focus and customers, supported by one standard of quality, reliability and professionalism." />
+        <Heading center eyebrow="One company. Two divisions." title="A parent company with two distinct businesses" intro="Each division has its own focus and customers, supported by one standard of quality, reliability and professionalism." />
         <DivisionCards />
       </Section>
 
@@ -54,7 +54,7 @@ export default function Home() {
             <Heading eyebrow="Company overview" title="Who we are" />
             <p className="-mt-6 text-lg leading-relaxed text-slate-600">{s.description}</p>
             <ul className="mt-6 space-y-3 text-slate-700">
-              {['Pharmaceutical wholesale and retail', 'Medical supplies and distribution', 'Multiple retail drugstore branches', 'Broiler and layer poultry, eggs and poultry feed'].map((t) => (
+              {['Pharmaceutical and healthcare products through our drugstores', 'Multiple retail drugstore branches', 'Broiler and layer poultry, eggs and poultry feed'].map((t) => (
                 <li key={t} className="flex items-start gap-3"><BadgeCheck className="mt-0.5 shrink-0 text-brand-red" size={20} />{t}</li>
               ))}
             </ul>

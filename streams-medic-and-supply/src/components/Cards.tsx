@@ -9,7 +9,7 @@ const tone: Record<string, string> = {
 }
 
 export function ProductCard({ p }: { p: Product }) {
-  const interest = p.division === 'pharma' ? 'pharma_wholesale' : 'poultry_products'
+  const interest = p.division === 'drugstores' ? 'drugstore' : 'poultry_products'
   return (
     <article className="card group flex flex-col overflow-hidden transition hover:-translate-y-1 hover:shadow-lg">
       <div className="aspect-[4/3] overflow-hidden bg-mist">

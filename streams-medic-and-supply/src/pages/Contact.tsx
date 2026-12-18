@@ -25,7 +25,7 @@ export default function Contact() {
               {s.email && <p className="flex gap-3"><Mail className="text-brand-red" size={20} /><a className="font-semibold text-navy" href={`mailto:${s.email}`}>{s.email}</a></p>}
               <p className="flex gap-3"><MapPin className="mt-0.5 text-brand-red" size={20} /><span>{s.address || 'Ghana. Head office address to be added.'}</span></p>
             </div>
-            <div className="card p-6"><h3 className="font-bold">Enquiry areas</h3><ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600"><li>Pharmaceutical wholesale</li><li>Medical supplies</li><li>Drugstore enquiries</li><li>Poultry products, egg supply and poultry feed</li><li>General business enquiries</li></ul></div>
+            <div className="card p-6"><h3 className="font-bold">Enquiry areas</h3><ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600"><li>Drugstore enquiries and products</li><li>Poultry products, egg supply and poultry feed</li><li>General business enquiries</li></ul></div>
           </div>
           <div className="lg:col-span-3">
             {product && <p className="mb-4 rounded-lg bg-blue-50 px-4 py-3 text-sm text-navy">Enquiring about: <strong>{product}</strong>. Mention it in your message so we can help faster.</p>}

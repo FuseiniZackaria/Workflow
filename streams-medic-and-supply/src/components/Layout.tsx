@@ -4,7 +4,6 @@ import { ChevronDown, MapPin, Menu, MessageCircle, Phone, X } from 'lucide-react
 import { telLink, useSettings, waLink } from '../lib/hooks'
 
 const divisions = [
-  { to: '/pharmaceuticals', label: 'Pharmaceuticals & Medical Supplies' },
   { to: '/drugstores', label: 'Streams Drugstores' },
   { to: '/poultry', label: 'Poultry & Agriculture' },
 ]

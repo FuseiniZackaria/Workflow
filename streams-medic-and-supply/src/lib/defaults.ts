@@ -4,13 +4,13 @@ export const DEFAULT_SETTINGS: Settings = {
   company_name: 'Streams Medic and Supply',
   tagline: 'Quality Healthcare. Reliable Supplies. Sustainable Agriculture.',
   description:
-    'Streams Medic and Supply is a privately owned Ghanaian business group operating in pharmaceutical distribution, medical supplies, retail drugstores and poultry agriculture, organised as one parent company with three business divisions.',
+    'Streams Medic and Supply is a privately owned Ghanaian business group operating retail drugstores and poultry agriculture, organised as one parent company with two business divisions.',
   mission:
     'To provide reliable pharmaceutical products, quality medical supplies and sustainable agricultural products through efficient operations and customer-focused services.',
   vision: 'To become a trusted diversified business group in Ghana and international markets.',
   values: ['Integrity', 'Quality', 'Reliability', 'Professionalism', 'Customer satisfaction', 'Innovation', 'Sustainable growth'],
   objectives: [
-    'Supply healthcare businesses and the public with dependable pharmaceutical and medical products.',
+    'Serve the public with dependable pharmaceutical and healthcare products through our drugstores.',
     'Build a well-run network of Streams Drugstores.',
     'Produce and supply hygienically prepared poultry products from our own farm.',
     'Grow steadily, with the structure in place to expand beyond Ghana in future.',
@@ -24,7 +24,7 @@ export const DEFAULT_SETTINGS: Settings = {
   founder_name: 'Frank Dumenu Senyo',
   founder_title: 'Founder and Chief Executive Officer',
   founder_bio:
-    'Frank Dumenu Senyo founded and leads Streams Medic and Supply. As Chief Executive Officer he oversees the direction of the company across healthcare, pharmaceutical distribution, retail pharmacy and agricultural activities.',
+    'Frank Dumenu Senyo founded and leads Streams Medic and Supply. As Chief Executive Officer he oversees the direction of the company across healthcare, retail pharmacy and agricultural activities.',
   founder_photo: '/media/founder.webp',
   facebook: '',
   instagram: '',
@@ -37,9 +37,9 @@ export const DEFAULT_SETTINGS: Settings = {
 const id = (p: string, n: number) => `${p}-${n}`
 
 export const DEFAULT_CATEGORIES: Category[] = [
-  { id: id('cat', 1), division: 'pharma', name: 'Pharmaceuticals', country_code: 'GH' },
-  { id: id('cat', 2), division: 'pharma', name: 'Medical consumables', country_code: 'GH' },
-  { id: id('cat', 3), division: 'pharma', name: 'Medical equipment', country_code: 'GH' },
+  { id: id('cat', 1), division: 'drugstores', name: 'Pharmaceuticals', country_code: 'GH' },
+  { id: id('cat', 2), division: 'drugstores', name: 'Medical consumables', country_code: 'GH' },
+  { id: id('cat', 3), division: 'drugstores', name: 'Medical equipment', country_code: 'GH' },
   { id: id('cat', 4), division: 'poultry', name: 'Dressed chicken', country_code: 'GH' },
   { id: id('cat', 5), division: 'poultry', name: 'Eggs', country_code: 'GH' },
   { id: id('cat', 6), division: 'poultry', name: 'Poultry feed', country_code: 'GH' },
