@@ -11,10 +11,15 @@ export default function Home() {
   usePageMeta('Connecting Healthcare, Supply and Agriculture', s.description)
   return (
     <>
-      <section className="relative overflow-hidden bg-navy text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(229,9,20,0.25),transparent_45%),radial-gradient(circle_at_10%_90%,rgba(26,74,163,0.7),transparent_50%)]" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-2">
-          <div className="reveal">
+      <section className="relative isolate overflow-hidden bg-navy text-white">
+        <video autoPlay muted loop playsInline preload="auto" poster="/media/farm-3.jpg" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover motion-reduce:hidden">
+          <source src="/media/farm-3.mp4" type="video/mp4" />
+        </video>
+        <img src="/media/farm-3.jpg" alt="" aria-hidden="true" className="absolute inset-0 -z-20 hidden h-full w-full object-cover motion-reduce:block" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-dark/95 via-navy/85 to-navy/60" />
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_85%_15%,rgba(229,9,20,0.22),transparent_45%)]" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:px-8 md:py-32 lg:grid-cols-5">
+          <div className="reveal lg:col-span-3">
             <p className="eyebrow !text-red-300">A diversified Ghanaian business</p>
             <h1 className="mt-4 text-4xl font-extrabold leading-[1.1] !text-white sm:text-5xl lg:text-6xl">Connecting Healthcare, Supply and Agriculture.</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-blue-100">Streams Medic and Supply brings together retail drugstores and poultry production under one trusted Ghanaian business.</p>
@@ -28,17 +33,13 @@ export default function Home() {
               ))}
             </dl>
           </div>
-          <div className="reveal relative hidden lg:block" style={{ animationDelay: '150ms' }}>
-            <div className="grid grid-cols-5 gap-4">
-              <img src="/media/broilers.webp" alt="Broiler chickens on the Streams farm" className="col-span-3 h-[26rem] w-full rounded-2xl object-cover shadow-2xl" />
-              <div className="col-span-2 flex flex-col gap-4">
-                <img src="/media/layers.webp" alt="Layer hens feeding" className="h-52 w-full rounded-2xl object-cover shadow-2xl" />
-                <div className="flex flex-1 flex-col justify-end rounded-2xl bg-white p-4 text-navy shadow-2xl">
-                  <img src="/media/logo.webp" alt="" className="mb-2 h-10 w-auto self-start" />
-                  <p className="text-xs font-semibold leading-snug">Drugstores · Poultry & Agriculture</p>
-                </div>
-              </div>
+          <div className="reveal hidden lg:col-span-2 lg:block" style={{ animationDelay: '150ms' }}>
+            <div className="mx-auto w-fit overflow-hidden rounded-2xl border-4 border-white/30 shadow-2xl">
+              <video autoPlay muted loop playsInline preload="auto" poster="/media/farm-3.jpg" aria-label="Video of the Streams poultry farm" className="block h-[30rem] w-auto bg-black">
+                <source src="/media/farm-3.mp4" type="video/mp4" />
+              </video>
             </div>
+            <p className="mt-3 text-center text-xs uppercase tracking-widest text-blue-200">Live from our poultry farm</p>
           </div>
         </div>
       </section>
@@ -61,10 +62,10 @@ export default function Home() {
             <Link to="/about" className="btn btn-navy mt-8">Read our story</Link>
           </div>
           <div className="overflow-hidden rounded-2xl bg-black shadow-xl">
-            <video controls preload="none" poster="/media/farm-3.jpg" className="mx-auto max-h-[34rem] w-full bg-black" playsInline aria-label="Video of the Streams poultry farm">
-              <source src="/media/farm-3.mp4" type="video/mp4" />
+            <video controls preload="none" poster="/media/farm-4.jpg" className="mx-auto max-h-[34rem] w-full bg-black" playsInline aria-label="Video of the Streams poultry farm">
+              <source src="/media/farm-4.mp4" type="video/mp4" />
             </video>
-            <p className="bg-navy px-4 py-2.5 text-sm text-blue-100">From our poultry farm: layers in the grow-out house</p>
+            <p className="bg-navy px-4 py-2.5 text-sm text-blue-100">From our poultry farm: the broiler house</p>
           </div>
         </div>
       </Section>
