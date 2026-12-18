@@ -85,4 +85,7 @@ export const DEFAULT_GALLERY: GalleryItem[] = [
   { id: id('g', 15), category: 'Poultry farm', caption: 'Farm video: broiler house', media_type: 'video', url: '/media/farm-4.mp4', poster_url: '/media/farm-4.jpg', published: true, sort_order: 15 },
   { id: id('g', 16), category: 'Poultry farm', caption: 'Farm video: feeding time', media_type: 'video', url: '/media/farm-5.mp4', poster_url: '/media/farm-5.jpg', published: true, sort_order: 16 },
   { id: id('g', 17), category: 'People', caption: 'Frank Dumenu Senyo, Founder and CEO', media_type: 'image', url: '/media/founder-2.webp', poster_url: '', published: true, sort_order: 17 },
+  { id: id('g', 18), category: 'Poultry farm', caption: 'Broiler house: feeding lines', media_type: 'image', url: '/media/house-4.webp', poster_url: '', published: true, sort_order: 18 },
+  { id: id('g', 19), category: 'Poultry farm', caption: 'Young chicks on the farm', media_type: 'image', url: '/media/chicks-1.webp', poster_url: '', published: true, sort_order: 19 },
+  { id: id('g', 20), category: 'Poultry farm', caption: 'Young chicks feeding and drinking', media_type: 'image', url: '/media/chicks-2.webp', poster_url: '', published: true, sort_order: 20 },
 ]

@@ -52,8 +52,8 @@ export default function Poultry() {
       </Section>
       <Section>
         <Heading eyebrow="On the farm" title="See our operation" />
-        <div className="mb-6 grid gap-4 sm:grid-cols-3">
-          {[1, 2, 3].map((n) => <img key={n} loading="lazy" src={`/media/house-${n}.webp`} alt="Birds in the poultry house" className="h-56 w-full rounded-2xl object-cover shadow" />)}
+        <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-3">
+          {['house-1', 'house-2', 'house-3', 'house-4', 'chicks-1', 'chicks-2'].map((n) => <img key={n} loading="lazy" src={`/media/${n}.webp`} alt={n.startsWith('chicks') ? 'Young chicks on the farm' : 'Birds in the poultry house'} className="h-48 w-full rounded-2xl object-cover shadow md:h-64" />)}
         </div>
         <div className="grid gap-5 sm:grid-cols-3 lg:grid-cols-5">
           {[1, 2, 3, 4, 5].map((n) => (
