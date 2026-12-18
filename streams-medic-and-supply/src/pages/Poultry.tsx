@@ -6,7 +6,7 @@ import { ProductCard } from '../components/Cards'
 import EnquiryForm from '../components/EnquiryForm'
 
 const blocks = [
-  { icon: Drumstick, id: 'broiler', title: 'Broiler production', img: '/media/broilers.webp', cat: 'Dressed chicken', interest: 'poultry_products', text: 'Broiler farming and meat chicken production, prepared fresh from the farm, frozen and packaged under strictly hygienic conditions.' },
+  { icon: Drumstick, id: 'broiler', title: 'Broiler production', img: '/media/house-2.webp', cat: 'Dressed chicken', interest: 'poultry_products', text: 'Broiler farming and meat chicken production, prepared fresh from the farm, frozen and packaged under strictly hygienic conditions.' },
   { icon: Bird, id: 'layer', title: 'Layer production', img: '/media/layers.webp', cat: '', interest: 'poultry_products', text: 'Layer poultry farming and day-to-day poultry farm operations.' },
   { icon: Egg, id: 'egg', title: 'Egg production', img: '', cat: 'Eggs', interest: 'egg_supply', text: 'Egg supply and product information, with enquiries welcome for both retail and bulk quantities where applicable.' },
   { icon: Wheat, id: 'feed', title: 'Poultry feed', img: '', cat: 'Poultry feed', interest: 'poultry_feed', text: 'Poultry feed information, feed categories and product enquiries.' },
@@ -19,7 +19,7 @@ export default function Poultry() {
   const items = data.filter((p) => p.division === 'poultry')
   return (
     <>
-      <PageHero eyebrow="Division 3" title="Streams Poultry and Agriculture" intro="Broiler and layer poultry farming, egg production, hygienically packaged chicken and poultry feed, from farm to customer." image="/media/broilers.webp">
+      <PageHero eyebrow="Division 3" title="Streams Poultry and Agriculture" intro="Broiler and layer poultry farming, egg production, hygienically packaged chicken and poultry feed, from farm to customer." image="/media/house-1.webp">
         <Link to="/contact?interest=poultry_products" className="btn btn-primary">Poultry enquiry</Link>
         <Link to="/contact?interest=egg_supply" className="btn btn-ghost-light">Egg supply</Link>
       </PageHero>
@@ -52,8 +52,11 @@ export default function Poultry() {
       </Section>
       <Section>
         <Heading eyebrow="On the farm" title="See our operation" />
-        <div className="grid gap-5 sm:grid-cols-3">
-          {[1, 2, 3].map((n) => (
+        <div className="mb-6 grid gap-4 sm:grid-cols-3">
+          {[1, 2, 3].map((n) => <img key={n} loading="lazy" src={`/media/house-${n}.webp`} alt="Birds in the poultry house" className="h-56 w-full rounded-2xl object-cover shadow" />)}
+        </div>
+        <div className="grid gap-5 sm:grid-cols-3 lg:grid-cols-5">
+          {[1, 2, 3, 4, 5].map((n) => (
             <div key={n} className="overflow-hidden rounded-2xl bg-black shadow">
               <video controls preload="none" playsInline poster={`/media/farm-${n}.jpg`} className="aspect-[9/16] w-full bg-black object-contain"><source src={`/media/farm-${n}.mp4`} type="video/mp4" /></video>
             </div>

@@ -79,4 +79,9 @@ export const DEFAULT_GALLERY: GalleryItem[] = [
   { id: id('g', 9), category: 'People', caption: 'Streams Medic and Supply', media_type: 'image', url: '/media/people-4.webp', poster_url: '', published: true, sort_order: 9 },
   { id: id('g', 10), category: 'People', caption: 'In the pharmacy', media_type: 'image', url: '/media/people-2.webp', poster_url: '', published: true, sort_order: 10 },
   { id: id('g', 11), category: 'People', caption: 'Streams Medic and Supply', media_type: 'image', url: '/media/people-1.webp', poster_url: '', published: true, sort_order: 11 },
+  { id: id('g', 12), category: 'Poultry farm', caption: 'Broiler house: birds feeding', media_type: 'image', url: '/media/house-1.webp', poster_url: '', published: true, sort_order: 12 },
+  { id: id('g', 13), category: 'Poultry farm', caption: 'Broiler house: feeders and drinkers', media_type: 'image', url: '/media/house-2.webp', poster_url: '', published: true, sort_order: 13 },
+  { id: id('g', 14), category: 'Poultry farm', caption: 'Broiler house: grow-out pen', media_type: 'image', url: '/media/house-3.webp', poster_url: '', published: true, sort_order: 14 },
+  { id: id('g', 15), category: 'Poultry farm', caption: 'Farm video: broiler house', media_type: 'video', url: '/media/farm-4.mp4', poster_url: '/media/farm-4.jpg', published: true, sort_order: 15 },
+  { id: id('g', 16), category: 'Poultry farm', caption: 'Farm video: feeding time', media_type: 'video', url: '/media/farm-5.mp4', poster_url: '/media/farm-5.jpg', published: true, sort_order: 16 },
 ]
