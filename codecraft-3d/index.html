@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0D1F3C" />
+<title>CodeCraft GH | AI automation, software and websites in Accra (3D)</title>
+<meta name="claude:search" content="Interactive 3D version of a small agency website: scroll through 3D scenes, including a glowing AI core with orbiting gear, chat bubble and browser window, five service objects, a 3D phone showing an animated WhatsApp chat, project slabs, a four-step process path, and a contact form. Navy and orange design; AI automation, software and web design agency homepage." />
+<meta name="description" content="CodeCraft GH builds AI agents that reply to customers on WhatsApp, business software, and websites that get found on Google. Based in Accra, Ghana." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root { --navy:#0D1F3C; --navy-d:#07142a; --orange:#F26522; --orange-d:#d4541a; --cream:#FAF8F5; --glass:rgba(7,20,42,.66); }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:"IBM Plex Sans",system-ui,sans-serif; color:#fff; background:radial-gradient(120% 90% at 75% 5%, #1a3a6e 0%, #0D1F3C 40%, #07142a 100%) fixed; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,.display { font-family:"Schibsted Grotesk","IBM Plex Sans",sans-serif; letter-spacing:-.015em; margin:0; }
+  a { color:inherit; }
+  #gl { position:fixed; inset:0; width:100%; height:100%; z-index:0; display:block; touch-action:pan-y; }
+  .no-gl #gl { display:none; }
+
+  header.top { position:fixed; top:0; left:0; right:0; z-index:30; display:flex; align-items:center; justify-content:space-between; padding:12px 5vw; background:linear-gradient(#07142aee,#07142a00); }
+  .brand { text-decoration:none; font:800 22px "Schibsted Grotesk",sans-serif; display:flex; align-items:center; gap:8px; }
+  .brand b { color:var(--orange); }
+  .brand i { font-style:normal; font-weight:600; font-size:13px; background:var(--orange); color:#fff; padding:3px 7px; border-radius:6px; }
+  nav.main { display:flex; align-items:center; gap:2px; }
+  nav.main a { text-decoration:none; font-size:14px; font-weight:500; padding:8px 11px; border-radius:8px; color:#d6e0f2; }
+  nav.main a:hover { color:#fff; background:rgba(255,255,255,.1); }
+  .btn { display:inline-flex; align-items:center; gap:8px; border:0; cursor:pointer; text-decoration:none; font:600 15px "IBM Plex Sans",sans-serif; padding:13px 22px; border-radius:12px; transition:transform .15s; }
+  .btn:hover { transform:translateY(-2px); }
+  .btn-o { background:var(--orange); color:#fff; box-shadow:0 10px 26px -10px rgba(242,101,34,.9); }
+  .btn-g { background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.35); backdrop-filter:blur(6px); }
+  .btn-w { background:#25D366; color:#06330f; }
+  nav.main .btn { margin-left:8px; padding:9px 16px; font-size:14px; }
+  .burger { display:none; background:rgba(255,255,255,.12); color:#fff; border:0; border-radius:10px; width:44px; height:44px; font-size:22px; cursor:pointer; }
+  .dots { position:fixed; right:14px; top:50%; transform:translateY(-50%); z-index:25; display:flex; flex-direction:column; gap:12px; }
+  .dots a { width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.35); display:block; transition:.25s; }
+  .dots a.on { background:var(--orange); transform:scale(1.5); }
+
+  main { position:relative; z-index:1; pointer-events:none; }
+  main section { min-height:100vh; min-height:100svh; display:flex; align-items:center; padding:110px 6vw 70px; }
+  main section.right { justify-content:flex-end; }
+  main section.bottom { align-items:flex-end; }
+  .panel { pointer-events:auto; width:min(580px,100%); background:var(--glass); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.14); border-radius:22px; padding:30px; box-shadow:0 30px 60px -30px rgba(0,0,0,.7); }
+  .panel.wide { width:min(1180px,100%); margin:0 auto; }
+  .eyebrow { font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:#ff9a63; margin:0 0 10px; }
+  h1 { font-size:clamp(36px,5.4vw,66px); font-weight:800; line-height:1.05; }
+  h2 { font-size:clamp(26px,3.4vw,40px); font-weight:800; line-height:1.12; }
+  h3 { font-size:19px; font-weight:700; }
+  p { line-height:1.65; color:#d3dff3; margin:12px 0 0; }
+  .lead { font-size:18px; }
+  .row { display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
+  ul.plain { list-style:none; padding:0; margin:18px 0 0; display:grid; gap:6px; }
+  ul.plain li { padding-left:22px; position:relative; color:#d3dff3; font-size:14.5px; }
+  ul.plain li::before { content:""; position:absolute; left:2px; top:8px; width:9px; height:9px; border-radius:50%; background:var(--orange); }
+  .cards5 { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-top:22px; }
+  .card { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); border-radius:16px; padding:18px; display:flex; flex-direction:column; }
+  .card .n { font:700 13px "IBM Plex Sans"; color:var(--orange); letter-spacing:.1em; }
+  .card h3 { margin-top:4px; font-size:18px; }
+  .card p { font-size:13.5px; margin-top:6px; }
+  .card ul { list-style:none; padding:0; margin:10px 0 0; font-size:12.5px; color:#bcd0f1; display:grid; gap:5px; flex:1; }
+  .card ul b { color:#fff; font-weight:600; }
+  .card a.more { margin-top:12px; font-size:13px; font-weight:600; color:#ff9a63; text-decoration:none; }
+  .small { font-size:12.5px; color:#9fb4da; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px; }
+  .steps { display:grid; gap:12px; margin-top:16px; }
+  .step { display:grid; grid-template-columns:44px 1fr; gap:12px; align-items:start; }
+  .step b { width:44px; height:44px; border-radius:50%; background:var(--orange); display:grid; place-items:center; font:700 15px "Schibsted Grotesk"; }
+  .step h3 { font-size:17px; } .step p { margin-top:2px; font-size:14px; }
+  blockquote { margin:14px 0 0; padding:14px 16px; border-left:3px solid var(--orange); background:rgba(255,255,255,.06); border-radius:0 12px 12px 0; color:#e9f0ff; }
+  blockquote cite { display:block; margin-top:6px; font-size:13px; color:#9fb4da; font-style:normal; }
+  .fallback { display:none; }
+  form { margin-top:14px; display:grid; gap:12px; }
+  .f2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  label { font-size:13px; font-weight:500; color:#d6e0f2; display:block; margin-bottom:5px; }
+  input, select, textarea { width:100%; font:500 15px "IBM Plex Sans",sans-serif; color:#0b1b3d; background:#fff; border:2px solid transparent; border-radius:10px; padding:11px 12px; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--orange); }
+  [aria-invalid="true"] { border-color:#ff6b6b !important; }
+  .err { color:#ffb3b3; font-size:12.5px; margin:4px 0 0; }
+  .hp { position:absolute; left:-9999px; }
+  .ok { text-align:center; padding:18px 4px; }
+  .contact-lines { display:grid; gap:6px; margin-top:14px; }
+  .contact-lines a { text-decoration:none; font-weight:600; }
+  .wa { position:fixed; right:16px; bottom:16px; z-index:35; background:#25D366; color:#06330f; font:700 14px "IBM Plex Sans",sans-serif; padding:12px 16px; border-radius:999px; text-decoration:none; box-shadow:0 10px 24px -8px rgba(0,0,0,.6); }
+  footer { position:relative; z-index:1; text-align:center; padding:22px; font-size:12px; color:#9fb4da; background:#07142a; }
+  .cap { font-size:12px; color:#9fb4da; text-align:center; margin-top:10px; }
+
+  @media (min-width:901px) { #services { align-items:flex-start; padding-top:34vh; } }
+  @media (max-width:980px) { .cards5 { grid-template-columns:1fr 1fr; } }
+  @media (max-width:900px) {
+    nav.main { position:fixed; top:64px; left:12px; right:12px; background:#07142af2; border:1px solid rgba(255,255,255,.15); border-radius:16px; padding:10px; flex-direction:column; align-items:stretch; display:none; }
+    nav.main.open { display:flex; } nav.main a { padding:12px; }
+    .burger { display:block; } .dots { display:none; }
+    main section { padding:44vh 16px 60px; padding-top:44svh; align-items:flex-start; }
+    .panel { padding:22px; }
+    .cards5, .two, .f2 { grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="#home" aria-label="CodeCraft GH home">Code<b>Craft</b><i>GH</i></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav class="main" id="nav" aria-label="Main">
+    <a href="#services">Services</a><a href="#whatsapp">WhatsApp AI</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a class="btn btn-o" href="#contact">Get a free quote</a>
+  </nav>
+</header>
+<nav class="dots" id="dots" aria-hidden="true"></nav>
+
+<main id="main">
+  <!-- 0 HOME -->
+  <section id="home" data-title="Home">
+    <div class="panel">
+      <p class="eyebrow">AI automation &amp; software · Accra, Ghana</p>
+      <h1>Your business, on autopilot.</h1>
+      <p class="lead">We build AI agents that reply to your customers on WhatsApp, business software that takes work off your hands, and websites that get found on Google. You deal with us directly, from the first message to launch day.</p>
+      <div class="row"><a class="btn btn-o" href="#contact">Get a free quote</a><a class="btn btn-g" href="#services">See what we do</a></div>
+      <ul class="plain"><li>Reply within 24 hours</li><li>You approve the design first</li><li>Built and supported in Accra</li></ul>
+    </div>
+  </section>
+
+  <!-- 1 SERVICES -->
+  <section id="services" class="bottom" data-title="Services">
+    <div class="panel wide">
+      <p class="eyebrow">What we do</p>
+      <h2>AI automation, software, websites, SEO and training for businesses in Ghana</h2>
+      <p>Prices are starting prices; you get a clear quote before any work begins. If what you need is not on this list, ask anyway.</p>
+      <div class="cards5">
+        <article class="card"><span class="n">01</span><h3>AI Automation</h3><p>AI agents that do the repetitive work for you.</p><ul><li><b>WhatsApp customer reply agent</b> From GH₵2,000 setup + GH₵500/month</li><li>Lead finding</li><li>Email automation</li></ul><a class="more" href="https://codecraft-wheat.vercel.app/services/ai-automation" target="_blank" rel="noreferrer">See details ↗</a></article>
+        <article class="card"><span class="n">02</span><h3>Software</h3><p>Systems built around how your business runs.</p><ul><li><b>Web apps and business systems</b> Quoted per project</li></ul><a class="more" href="https://codecraft-wheat.vercel.app/services/software" target="_blank" rel="noreferrer">See details ↗</a></article>
+        <article class="card"><span class="n">03</span><h3>Websites</h3><p>Sites that work on a phone and bring in enquiries.</p><ul><li><b>Business website</b> From GH₵2,500</li><li><b>Personal brand website</b> From GH₵1,500</li><li><b>Organisation or church website</b> From GH₵3,500</li><li>Online stores · Landing pages · Redesigns</li></ul><a class="more" href="https://codecraft-wheat.vercel.app/services/business-websites" target="_blank" rel="noreferrer">See details ↗</a></article>
+        <article class="card"><span class="n">04</span><h3>SEO</h3><p>Get found when people search Google for what you sell.</p><ul><li><b>SEO setup</b> From GH₵1,000</li><li><b>Monthly SEO</b> From GH₵1,000/month</li></ul><a class="more" href="https://codecraft-wheat.vercel.app/services/seo-optimization" target="_blank" rel="noreferrer">See details ↗</a></article>
+        <article class="card"><span class="n">05</span><h3>Safe AI Training</h3><p>Use AI tools well, without risking your data.</p><ul><li><b>One-on-one</b> From GH₵150</li><li><b>Group masterclass</b> From GH₵80 per person</li><li><b>Business workshops</b> From GH₵2,000</li></ul><a class="more" href="https://codecraft-wheat.vercel.app/services/safe-ai-training" target="_blank" rel="noreferrer">See details ↗</a></article>
+      </div>
+      <div class="row" style="margin-top:16px"><a class="btn btn-o" href="#contact">Ask about your project</a></div>
+    </div>
+  </section>
+
+  <!-- 2 WHATSAPP AGENT -->
+  <section id="whatsapp" class="right" data-title="WhatsApp AI">
+    <div class="panel">
+      <p class="eyebrow">WhatsApp AI agent</p>
+      <h2>Answer every customer on WhatsApp, day and night</h2>
+      <p class="lead">It replies in your business's own tone, understands Ghanaian language mixed into chats, and follows up with customers who have not bought yet.</p>
+      <p style="color:#fff;font-weight:600">From GH₵2,000 setup + GH₵500/month</p>
+      <div class="row"><a class="btn btn-o" href="#contact">Book a demo</a><a class="btn btn-g" href="https://codecraft-wheat.vercel.app/services/ai-automation" target="_blank" rel="noreferrer">How it works ↗</a></div>
+      <p class="cap">Powered by CodeCraft AI, our own automation platform. The chat on the phone is an illustrative demo.</p>
+    </div>
+  </section>
+
+  <!-- 3 WORK -->
+  <section id="work" data-title="Work">
+    <div class="panel">
+      <p class="eyebrow">Recent work</p>
+      <h2>AI systems and websites we have built</h2>
+      <div class="two" style="grid-template-columns:1fr">
+        <div class="card"><h3>CodeCraft AI Agent</h3><p>A dashboard that handles routine work for a small business. The owner types what they need in plain English, and one of 17 assistants across Sales, Marketing, Support, Strategy and Development takes it on: drafting outreach emails, writing marketing copy, sorting the inbox or researching a topic. Nothing gets sent, deleted or booked until the owner clicks Approve. Built with React, Node.js and Supabase.</p><div class="row" style="margin-top:12px"><a class="btn btn-o" href="https://codecraftagent.vercel.app/" target="_blank" rel="noreferrer">Visit the live site ↗</a></div></div>
+        <div class="card"><h3>Cyber security House</h3><p>Designed and developed a professional website for EssandohPerry.tech, a cybersecurity consultancy focused on helping individuals and businesses strengthen their digital security. The website showcases cybersecurity services, professional expertise, and solutions aimed at protecting digital assets, mitigating cyber threats, and building a safer digital environment.</p><div class="row" style="margin-top:12px"><a class="btn btn-o" href="https://essandohperry.tech/" target="_blank" rel="noreferrer">Visit the live site ↗</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 PROCESS -->
+  <section id="process" class="right" data-title="Process">
+    <div class="panel">
+      <p class="eyebrow">How a project runs</p>
+      <h2>Four steps. You see and approve the design before anything is built.</h2>
+      <div class="steps">
+        <div class="step"><b>01</b><div><h3>Talk</h3><p>We talk on WhatsApp or a call about your business, your customers and what the site needs to do.</p></div></div>
+        <div class="step"><b>02</b><div><h3>Design</h3><p>You see and approve the design before we write any code.</p></div></div>
+        <div class="step"><b>03</b><div><h3>Build</h3><p>We build it, then test it on phones and laptops in different browsers.</p></div></div>
+        <div class="step"><b>04</b><div><h3>Launch</h3><p>We put it live, hand everything over to you, and stay available for support after launch.</p></div></div>
+      </div>
+      <h3 style="margin-top:22px">Every website includes</h3>
+      <ul class="plain">
+        <li><b style="color:#fff">Built for phones first.</b> Most of your customers will visit from a phone, so we design for that screen first.</li>
+        <li><b style="color:#fff">Quick to load.</b> Compressed images and lean code, so pages open quickly even on mobile data.</li>
+        <li><b style="color:#fff">Secure, with backups.</b> HTTPS (the padlock in the browser), secure hosting and regular backups.</li>
+        <li><b style="color:#fff">A clear next step.</b> Every page tells the visitor what to do next: call, send a WhatsApp message or buy.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5 ABOUT -->
+  <section id="about" data-title="About">
+    <div class="panel">
+      <p class="eyebrow">About CodeCraft GH</p>
+      <h2>Built by the people doing the work</h2>
+      <p class="lead">Founded by Fuseini Zackaria (Zackman), AI software engineer in Accra. We build the AI agents, software and websites ourselves, and you deal with the people doing the work.</p>
+      <h3 style="margin-top:20px">Our method</h3>
+      <ul class="plain">
+        <li><b style="color:#fff">Discover.</b> We learn how your business runs and where time or customers are being lost.</li>
+        <li><b style="color:#fff">Build.</b> We design it, you approve it, then we build and test it.</li>
+        <li><b style="color:#fff">Automate.</b> Repetitive work, like replies and follow-ups, goes to AI that works around the clock.</li>
+        <li><b style="color:#fff">Grow.</b> We stay on to support, improve and help more customers find you.</li>
+      </ul>
+      <h3 style="margin-top:20px">What clients said</h3>
+      <blockquote>“The site is really clean and I like the colour blending as well”<cite>Gabriel Boye, UG IT President</cite></blockquote>
+      <blockquote>“The best brand for web development I've ever met”<cite>Priscilla, Fragrancebooth</cite></blockquote>
+      <p class="small" style="margin-top:16px">From the blog: <a href="https://codecraft-wheat.vercel.app/blog/86190391-efe8-4cc4-8317-82fc21479ff8" target="_blank" rel="noreferrer" style="color:#ff9a63">Why Every Business Needs a Website in 2026</a> (30 May 2026) ↗</p>
+    </div>
+  </section>
+
+  <!-- 6 CONTACT -->
+  <section id="contact" class="right" data-title="Contact">
+    <div class="panel" id="formPanel">
+      <p class="eyebrow">Have a project in mind?</p>
+      <h2>Tell us about your project</h2>
+      <p>Message us on WhatsApp, call, email, or fill in the form. We reply within 24 hours with a plan and a clear quote.</p>
+      <div class="contact-lines">
+        <a href="https://wa.me/233202457446" target="_blank" rel="noreferrer">WhatsApp: 020 245 7446</a>
+        <a href="tel:+233549440550">Call or SMS: 054 944 0550</a>
+        <span>Email: <a href="mailto:codecraftgh1@gmail.com">codecraftgh1@gmail.com</a></span>
+      </div>
+      <h3 style="margin-top:20px">Get a free quote</h3>
+      <form id="enq" novalidate>
+        <div class="f2">
+          <div><label for="e-name">Your name *</label><input id="e-name" autocomplete="name" /><p class="err" id="er-name"></p></div>
+          <div><label for="e-phone">Phone or WhatsApp *</label><input id="e-phone" type="tel" autocomplete="tel" placeholder="+233 …" /><p class="err" id="er-phone"></p></div>
+        </div>
+        <div><label for="e-service">What do you need? *</label>
+          <select id="e-service"><option value="">Select an option…</option><option>AI Automation (WhatsApp agent, leads, email)</option><option>Software</option><option>Website</option><option>SEO</option><option>Safe AI Training</option><option>Not sure yet</option></select><p class="err" id="er-service"></p></div>
+        <div><label for="e-msg">Your project *</label><textarea id="e-msg" rows="4"></textarea><p class="err" id="er-msg"></p></div>
+        <div class="hp" aria-hidden="true"><label for="e-website">Website</label><input id="e-website" tabindex="-1" autocomplete="off" /></div>
+        <button class="btn btn-o" type="submit">Prepare my quote request</button>
+      </form>
+      <div class="ok" id="ok" hidden role="status">
+        <div style="font-size:44px">✅</div>
+        <h3>Your quote request is ready.</h3>
+        <p>Tap below to send it to CodeCraft GH on WhatsApp. We reply within 24 hours with a plan and a clear price.</p>
+        <div class="row" style="justify-content:center"><a class="btn btn-w" id="wa-send" target="_blank" rel="noreferrer" href="#">Send on WhatsApp</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© <span id="yr"></span> CodeCraft GH · Accra, Ghana</footer>
+<a class="wa" href="https://wa.me/233202457446" target="_blank" rel="noreferrer" aria-label="Message CodeCraft GH on WhatsApp">WhatsApp</a>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const $ = id => document.getElementById(id);
+$('yr').textContent = new Date().getFullYear();
+
+/* ---------- UI ---------- */
+const burger = $('burger'), nav = $('nav');
+burger.onclick = () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); };
+nav.addEventListener('click', e => { if (e.target.closest('a')) nav.classList.remove('open'); });
+const form = $('enq');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  if ($('e-website').value) return;
+  const v = { name:$('e-name').value.trim(), phone:$('e-phone').value.trim(), service:$('e-service').value, msg:$('e-msg').value.trim() };
+  const er = {};
+  if (v.name.length < 2) er.name = 'Please enter your name.';
+  if (!/^[+\d][\d\s()-]{6,}$/.test(v.phone)) er.phone = 'Please enter a valid phone number.';
+  if (!v.service) er.service = 'Please choose what you need.';
+  if (v.msg.length < 10) er.msg = 'Please tell us a little more (at least 10 characters).';
+  for (const k of ['name','phone','service','msg']) { $('er-'+k).textContent = er[k] || ''; $('e-'+k).setAttribute('aria-invalid', !!er[k]); }
+  if (Object.keys(er).length) return;
+  const text = `Hello CodeCraft GH, I would like a free quote.\nName: ${v.name}\nPhone: ${v.phone}\nNeed: ${v.service}\n\n${v.msg}`;
+  $('wa-send').href = 'https://wa.me/233202457446?text=' + encodeURIComponent(text);
+  form.hidden = true; $('ok').hidden = false;
+});
+
+/* ---------- 3D ---------- */
+const mobileQ = matchMedia('(max-width:900px)');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas = $('gl');
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobileQ.matches, alpha: true, powerPreference: 'high-performance' }); }
+catch (err) { document.body.classList.add('no-gl'); }
+if (renderer) start();
+
+function start() {
+  const GAP = 46, CAM_D = 18;
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 400);
+  scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x0a1a45, 1.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.6); sun.position.set(6, 10, 12); scene.add(sun);
+  const rim = new THREE.DirectionalLight(0xff8a50, 1.6); rim.position.set(-8, -2, -6); scene.add(rim);
+
+  const secs = [...document.querySelectorAll('main > section')], N = secs.length;
+  const stages = secs.map((_, i) => { const g = new THREE.Group(); g.position.z = -i * GAP; scene.add(g); const a = new THREE.Group(); g.add(a); g.userData.anchor = a; return g; });
+  const A = stages.map(s => s.userData.anchor);
+
+  const M = {
+    orange: new THREE.MeshStandardMaterial({ color: 0xF26522, roughness: .35, metalness: .25 }),
+    glow: new THREE.MeshStandardMaterial({ color: 0xF26522, emissive: 0xc2410c, emissiveIntensity: .8, roughness: .3, metalness: .2 }),
+    white: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .4 }),
+    navy: new THREE.MeshStandardMaterial({ color: 0x16315f, roughness: .45, metalness: .3 }),
+    steel: new THREE.MeshStandardMaterial({ color: 0x9fb4da, roughness: .3, metalness: .6 }),
+    green: new THREE.MeshStandardMaterial({ color: 0x25D366, roughness: .4, metalness: .1 })
+  };
+  const ext = (shape, d, b = .08) => { const g = new THREE.ExtrudeGeometry(shape, { depth: d, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 16 }); g.center(); return g; };
+  function rrect(w, h, r) { const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; }
+
+  /* object builders */
+  function gear(r = 1.3, teeth = 10) {
+    const s = new THREE.Shape(), n = teeth * 2; let first = true;
+    for (let i = 0; i < n; i++) { const rr = i % 2 ? r * .82 : r, a = i / n * Math.PI * 2, a2 = (i + .5) / n * Math.PI * 2; for (const ang of [a, a2]) { const x = Math.cos(ang) * rr, y = Math.sin(ang) * rr; if (first) { s.moveTo(x, y); first = false; } else s.lineTo(x, y); } }
+    s.closePath(); const hole = new THREE.Path(); hole.absarc(0, 0, r * .38, 0, Math.PI * 2, true); s.holes.push(hole);
+    return new THREE.Mesh(ext(s, .45, .06), M.orange);
+  }
+  function bubble(w = 2.6, h = 1.6, mat = M.green) {
+    const g = new THREE.Group(); g.add(new THREE.Mesh(ext(rrect(w, h, .5), .35, .06), mat));
+    const t = new THREE.Shape(); t.moveTo(0, 0); t.lineTo(.7, 0); t.lineTo(0, -.8); t.closePath();
+    const tail = new THREE.Mesh(ext(t, .3, .04), mat); tail.position.set(-w / 2 + .6, -h / 2 - .1, 0); g.add(tail);
+    [-.55, 0, .55].forEach(x => { const d = new THREE.Mesh(new THREE.SphereGeometry(.14, 16, 12), M.white); d.position.set(x, 0, .3); g.add(d); });
+    return g;
+  }
+  function browser() {
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.2, .22), M.navy));
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(3.2, .38, .26), M.orange); bar.position.y = .91; g.add(bar);
+    [-1.3, -1.05, -.8].forEach(x => { const d = new THREE.Mesh(new THREE.SphereGeometry(.07, 12, 8), M.white); d.position.set(x, .91, .15); g.add(d); });
+    [[.0, .3, 2.4], [-.2, -.1, 2], [-.35, -.5, 1.7]].forEach(([x, y, w]) => { const l = new THREE.Mesh(new THREE.BoxGeometry(w, .13, .06), M.steel); l.position.set(x, y, .14); g.add(l); });
+    return g;
+  }
+  function layers() {
+    const g = new THREE.Group(); [[M.orange, -.7], [M.white, 0], [M.navy, .7]].forEach(([m, y], i) => { const b = new THREE.Mesh(new THREE.BoxGeometry(2.4 - i * .1, .42, 2.4 - i * .1), m); b.position.y = y; b.rotation.y = i * .2; g.add(b); }); return g;
+  }
+  function magnifier() {
+    const g = new THREE.Group(), r = new THREE.Mesh(new THREE.TorusGeometry(.95, .17, 20, 48), M.orange);
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(.85, 40), new THREE.MeshStandardMaterial({ color: 0x9fd0ff, transparent: true, opacity: .35 })); lens.position.z = .02;
+    const h = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, 1.4, 16), M.white); h.position.set(1.05, -1.05, 0); h.rotation.z = Math.PI / 4;
+    g.add(r, lens, h); return g;
+  }
+  function shield() {
+    const s = new THREE.Shape(); s.moveTo(0, 1.4); s.lineTo(1.1, 1); s.lineTo(1.1, 0); s.quadraticCurveTo(1.1, -.9, 0, -1.5); s.quadraticCurveTo(-1.1, -.9, -1.1, 0); s.lineTo(-1.1, 1); s.closePath();
+    const g = new THREE.Group(); g.add(new THREE.Mesh(ext(s, .35, .07), M.orange));
+    const c = new THREE.Shape(); c.moveTo(-.5, 0); c.lineTo(-.15, -.4); c.lineTo(.55, .5); c.lineTo(.4, .62); c.lineTo(-.15, -.12); c.lineTo(-.38, .15); c.closePath();
+    const chk = new THREE.Mesh(ext(c, .1, .02), M.white); chk.position.z = .3; g.add(chk); return g;
+  }
+  const BUILDERS = [gear, () => bubble(), browser, layers, magnifier, shield];
+  function orbit(count, R, scale = .6) {
+    const g = new THREE.Group();
+    for (let i = 0; i < count; i++) { const o = BUILDERS[i % BUILDERS.length](); o.scale.setScalar(scale); const th = i / count * Math.PI * 2; o.position.set(Math.cos(th) * R, Math.sin(th) * R, 0); o.userData.spin = .4 + (i % 3) * .2; g.add(o); }
+    return g;
+  }
+  function textSprite(txt, w = 1.2, bg = '#F26522', fg = '#fff', fs = 96) {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+    const draw = () => { x.clearRect(0, 0, 256, 256); if (bg) { x.fillStyle = bg; x.beginPath(); x.arc(128, 128, 120, 0, 7); x.fill(); } x.fillStyle = fg; x.font = `800 ${fs}px "Schibsted Grotesk", sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 128, 136); };
+    draw(); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true })); s.scale.set(w, w, 1);
+    document.fonts && document.fonts.ready.then(() => { draw(); t.needsUpdate = true; }); return s;
+  }
+
+  /* particles */
+  {
+    const n = mobileQ.matches ? 500 : 1100, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), c1 = new THREE.Color(0xffffff), c2 = new THREE.Color(0xff8a50);
+    for (let i = 0; i < n; i++) { pos.set([(Math.random() - .5) * 90, (Math.random() - .5) * 50, 25 - Math.random() * (GAP * N + 40)], i * 3); (Math.random() < .25 ? c2 : c1).toArray(col, i * 3); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, '#fff'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+    scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: .45, map: new THREE.CanvasTexture(c), vertexColors: true, transparent: true, opacity: .8, depthWrite: false, blending: THREE.AdditiveBlending })));
+  }
+
+  /* 0 HOME: AI core + orbiting objects */
+  const hero = { core: new THREE.Group(), ring: orbit(6, 5.6, .62) };
+  { hero.core.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.9, 2), M.glow));
+    hero.shell = new THREE.Mesh(new THREE.IcosahedronGeometry(2.7, 1), new THREE.MeshBasicMaterial({ color: 0xffb084, wireframe: true, transparent: true, opacity: .4 })); hero.core.add(hero.shell);
+    hero.ring.rotation.x = 1.0; A[0].add(hero.core, hero.ring); }
+
+  /* 1 SERVICES: five objects in a row */
+  const svc = { objs: [gear(1.2), layers(), browser(), magnifier(), shield()] };
+  svc.objs.forEach((o, i) => { o.position.x = (i - 2) * 4.2; o.userData.i = i; A[1].add(o); });
+
+  /* 2 WHATSAPP: phone with animated chat */
+  const phone = { g: new THREE.Group() };
+  const CH = document.createElement('canvas'); CH.width = 512; CH.height = 1024; const cx = CH.getContext('2d');
+  const chatTex = new THREE.CanvasTexture(CH); chatTex.colorSpace = THREE.SRGBColorSpace;
+  const SCRIPT = [['c', 'Hi, do you deliver to Kumasi?'], ['a', 'Yes! Delivery to Kumasi is GH₵40 and arrives in 2 days. Want me to book it?'], ['c', 'Yes please, 2 bags.'], ['a', 'Done ✅ Your order is booked. I will send the tracking link here.']];
+  function wrap(t, w) { const words = t.split(' '), lines = []; let l = ''; words.forEach(wd => { const tt = l ? l + ' ' + wd : wd; if (cx.measureText(tt).width > w && l) { lines.push(l); l = wd; } else l = tt; }); lines.push(l); return lines; }
+  function drawChat(n, typing) {
+    cx.fillStyle = '#0b141a'; cx.fillRect(0, 0, 512, 1024);
+    cx.fillStyle = '#202c33'; cx.fillRect(0, 0, 512, 120);
+    cx.fillStyle = '#F26522'; cx.beginPath(); cx.arc(56, 66, 28, 0, 7); cx.fill();
+    cx.fillStyle = '#fff'; cx.font = '600 30px "IBM Plex Sans", sans-serif'; cx.textAlign = 'left'; cx.fillText('Your business', 100, 62);
+    cx.fillStyle = '#25D366'; cx.font = '400 22px "IBM Plex Sans", sans-serif'; cx.fillText('AI agent · online', 100, 94);
+    let y = 150; cx.font = '400 27px "IBM Plex Sans", sans-serif';
+    for (let i = 0; i < n; i++) {
+      const [who, txt] = SCRIPT[i], lines = wrap(txt, 330), h = lines.length * 36 + 26, w = Math.min(380, Math.max(...lines.map(l => cx.measureText(l).width)) + 36), x = who === 'c' ? 512 - w - 24 : 24;
+      cx.fillStyle = who === 'c' ? '#005c4b' : '#202c33'; cx.beginPath(); cx.roundRect(x, y, w, h, 18); cx.fill();
+      cx.fillStyle = '#e9edef'; lines.forEach((l, k) => cx.fillText(l, x + 18, y + 38 + k * 36)); y += h + 18;
+    }
+    if (typing) { cx.fillStyle = '#202c33'; cx.beginPath(); cx.roundRect(24, y, 110, 54, 24); cx.fill(); cx.fillStyle = '#8696a0'; [0, 1, 2].forEach(k => { cx.beginPath(); cx.arc(56 + k * 22, y + 27, 6, 0, 7); cx.fill(); }); }
+    chatTex.needsUpdate = true;
+  }
+  drawChat(0, false);
+  { const body = new THREE.Mesh(ext(rrect(2.7, 5.2, .4), .3, .08), new THREE.MeshStandardMaterial({ color: 0x0a1428, roughness: .35, metalness: .6 }));
+    const screen = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 4.6), new THREE.MeshBasicMaterial({ map: chatTex })); screen.position.z = .24;
+    phone.g.add(body, screen);
+    [[-3.6, 1.6, 0], [3.6, -.6, 1], [-3.2, -2.4, 0]].forEach(([x, y, z], i) => { const b = bubble(1.6, 1, i % 2 ? M.orange : M.green); b.position.set(x, y, z); b.userData.i = i; phone.g.add(b); });
+    phone.g.rotation.y = -.3; A[2].add(phone.g); }
+  let chatStep = 0, chatNext = 0, lastKey = '';
+
+  /* 3 WORK: two project slabs drawn on canvas */
+  const work = { slabs: [] };
+  function cardTexture(title, sub, tech, hue) {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 640; const x = c.getContext('2d');
+    const draw = () => { const g = x.createLinearGradient(0, 0, 1024, 640); g.addColorStop(0, hue[0]); g.addColorStop(1, hue[1]); x.fillStyle = g; x.fillRect(0, 0, 1024, 640);
+      x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(0, 0, 1024, 70); ['#ff5f57', '#febc2e', '#28c840'].forEach((cl, i) => { x.fillStyle = cl; x.beginPath(); x.arc(40 + i * 36, 35, 11, 0, 7); x.fill(); });
+      x.fillStyle = '#fff'; x.textAlign = 'left'; x.font = '800 74px "Schibsted Grotesk", sans-serif'; x.fillText(title, 56, 250); x.font = '500 34px "IBM Plex Sans", sans-serif'; x.fillStyle = 'rgba(255,255,255,.88)'; sub.forEach((l, i) => x.fillText(l, 56, 330 + i * 46));
+      x.fillStyle = 'rgba(255,255,255,.2)'; x.beginPath(); x.roundRect(56, 520, 24 + tech.length * 19, 60, 30); x.fill(); x.fillStyle = '#fff'; x.font = '600 28px "IBM Plex Sans", sans-serif'; x.fillText(tech, 80, 560); };
+    draw(); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; document.fonts && document.fonts.ready.then(() => { draw(); t.needsUpdate = true; }); return t;
+  }
+  [['CodeCraft AI Agent', ['17 AI assistants for sales,', 'marketing, support and strategy.', 'Nothing runs until you Approve.'], 'React · Node.js · Supabase', ['#F26522', '#7a2a0c']],
+   ['Cyber security House', ['Website for EssandohPerry.tech,', 'a cybersecurity consultancy.'], 'Design · Development', ['#1c4fa3', '#0a1d45']]].forEach(([t, s, tech, h], i) => {
+    const sm = new THREE.MeshStandardMaterial({ map: cardTexture(t, s, tech, h), roughness: .5 }), edge = new THREE.MeshStandardMaterial({ color: 0xf2f2f2 });
+    const m = new THREE.Mesh(new THREE.BoxGeometry(5.6, 3.5, .2), [edge, edge, edge, edge, sm, sm]); m.position.set(i ? 2.6 : -2.2, i ? -2.4 : 2.2, i ? -1 : 1); m.userData.i = i; work.slabs.push(m); A[3].add(m); });
+
+  /* 4 PROCESS: four steps on a rising path */
+  const proc = { g: new THREE.Group(), balls: [] };
+  { const pts = [[-5, -3.2, 0], [-1.6, -1, 1.2], [1.8, 1.2, 0], [5, 3.6, -1]].map(p => new THREE.Vector3(...p));
+    proc.g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, .08, 8), new THREE.MeshBasicMaterial({ color: 0xffb084, transparent: true, opacity: .6 })));
+    pts.forEach((p, i) => { const b = new THREE.Mesh(new THREE.SphereGeometry(.9, 32, 24), i === 3 ? M.glow : M.orange); b.position.copy(p); const s = textSprite('0' + (i + 1), 1.4, null, '#fff', 110); s.position.set(0, 0, 1); b.add(s); b.userData.i = i; proc.balls.push(b); proc.g.add(b); });
+    A[4].add(proc.g); }
+
+  /* 5 ABOUT: torus knot + FZ badge */
+  const about = { knot: new THREE.Mesh(new THREE.TorusKnotGeometry(2.6, .5, 160, 20), M.orange), badge: textSprite('FZ', 2.8, '#16315f', '#fff', 110) };
+  A[5].add(about.knot, about.badge);
+
+  /* 6 CONTACT: orbit + core */
+  const con = { core: new THREE.Mesh(new THREE.IcosahedronGeometry(1.4, 2), M.glow), ring: orbit(6, 4.8, .55) };
+  con.ring.rotation.x = 1.1; A[6].add(con.core, con.ring);
+
+  /* layout */
+  let tops = [];
+  function layout() {
+    const m = mobileQ.matches, vw = innerWidth, vh = innerHeight;
+    camera.aspect = vw / vh; camera.fov = m ? 62 : 50; camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, m ? 1.75 : 2)); renderer.setSize(vw, vh, false);
+    const X = m ? 0 : 1, Y = m ? 5.8 : 0, S = m ? .42 : 1;
+    A[0].position.set(6.6 * X, Y + (m ? 1.2 : 0), 0); A[0].scale.setScalar(m ? .42 : .88);
+    A[1].position.set(0, m ? 6.4 : 4.6, 0); A[1].scale.setScalar(m ? .36 : .7);
+    A[2].position.set(-5.6 * X, Y, 0); A[2].scale.setScalar(m ? .6 : 1.4);
+    A[3].position.set(6.8 * X, Y, 0); A[3].scale.setScalar(m ? .5 : .85);
+    A[4].position.set(-6.6 * X, Y, 0); A[4].scale.setScalar(m ? .45 : .8);
+    A[5].position.set(5.4 * X, Y, 0); A[5].scale.setScalar(m ? .45 : 1);
+    A[6].position.set(-5.6 * X, Y, 0); A[6].scale.setScalar(m ? .5 : .95);
+    tops = secs.map(s => s.getBoundingClientRect().top + scrollY);
+  }
+  addEventListener('resize', layout); new ResizeObserver(layout).observe(document.body); layout();
+  mobileQ.addEventListener && mobileQ.addEventListener('change', layout);
+
+  const smooth = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+  function targetF() {
+    const vh = innerHeight, yc = scrollY + vh / 2, w = vh * .3;
+    for (let j = 1; j < N; j++) { const b = tops[j]; if (yc > b - w && yc < b + w) return (j - 1) + smooth((yc - (b - w)) / (2 * w)); }
+    let idx = 0; for (let i = 0; i < N; i++) if (yc >= tops[i]) idx = i; return idx;
+  }
+  const dotsEl = $('dots'); secs.forEach(s => { const a = document.createElement('a'); a.href = '#' + s.id; a.title = s.dataset.title; dotsEl.appendChild(a); });
+  const dotEls = [...dotsEl.children];
+  const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener('pointermove', e => { ptr.tx = (e.clientX / innerWidth - .5) * 2; ptr.ty = (e.clientY / innerHeight - .5) * 2; });
+
+  const clock = new THREE.Clock(); let f = 0; const sp = reduce ? .2 : 1;
+  function frame() {
+    const t = clock.getElapsedTime();
+    f += (targetF() - f) * (reduce ? 1 : .09);
+    ptr.x += (ptr.tx - ptr.x) * .05; ptr.y += (ptr.ty - ptr.y) * .05;
+    camera.position.set(ptr.x * 1.4, 1 - ptr.y * .9, -f * GAP + CAM_D); camera.lookAt(ptr.x * .6, 0, -f * GAP);
+    stages.forEach((s, i) => { s.visible = Math.abs(i - f) < 1; });
+    dotEls.forEach((d, i) => d.classList.toggle('on', i === Math.round(f)));
+
+    hero.core.rotation.y = t * .3 * sp; hero.core.rotation.x = t * .15 * sp; hero.core.scale.setScalar(1 + Math.sin(t * 1.6) * .04); hero.shell.rotation.y = -t * .5 * sp;
+    hero.ring.rotation.z = t * .22 * sp; hero.ring.children.forEach(o => { o.rotation.y = t * o.userData.spin * sp; });
+
+    svc.objs.forEach(o => { o.rotation.y = t * .6 * sp + o.userData.i; o.position.y = Math.sin(t * 1.2 + o.userData.i) * .25; });
+
+    phone.g.rotation.y = -.3 + ptr.x * .25; phone.g.rotation.x = ptr.y * .08; phone.g.position.y = Math.sin(t) * .15;
+    phone.g.children.forEach(c => { if (c.userData.i !== undefined) { c.position.y += Math.sin(t * 1.3 + c.userData.i * 2) * .004; c.rotation.y = Math.sin(t + c.userData.i) * .4; } });
+    if (Math.abs(f - 2) < .9) {
+      if (t > chatNext) { chatStep = (chatStep + 1) % (SCRIPT.length * 2 + 3); chatNext = t + (chatStep > SCRIPT.length * 2 ? 1.1 : 1.35); }
+      const shown = Math.min(SCRIPT.length, Math.floor(chatStep / 2) + (chatStep % 2 && SCRIPT[Math.floor(chatStep / 2)]?.[0] === 'c' ? 1 : 0)); const typing = chatStep < SCRIPT.length * 2 && chatStep % 2 === 0 && SCRIPT[Math.floor(chatStep / 2)]?.[0] === 'a';
+      const key = shown + '|' + typing + '|' + (typing ? Math.floor(t * 2) % 2 : 0); if (key !== lastKey) { lastKey = key; drawChat(shown, typing); }
+    }
+
+    work.slabs.forEach(m => { m.rotation.y = Math.sin(t * .6 + m.userData.i * 2) * .35 * sp + (m.userData.i ? -.25 : .25); m.position.y += Math.sin(t + m.userData.i) * .003; });
+    proc.g.rotation.y = Math.sin(t * .4) * .25 * sp; proc.balls.forEach(b => { b.position.y += Math.sin(t * 1.5 + b.userData.i) * .004; });
+    about.knot.rotation.x = t * .3 * sp; about.knot.rotation.y = t * .4 * sp;
+    con.core.rotation.y = t * .5 * sp; con.ring.rotation.z = -t * .25 * sp; con.ring.children.forEach(o => { o.rotation.y = t * o.userData.spin * sp; });
+    renderer.render(scene, camera);
+  }
+  renderer.setAnimationLoop(frame);
+  document.addEventListener('visibilitychange', () => renderer.setAnimationLoop(document.hidden ? null : frame));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
