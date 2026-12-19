@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#082B70" />
+<title>Streams Medic and Supply | 3D Experience</title>
+<meta name="claude:search" content="Interactive 3D corporate website for a Ghanaian business group with two divisions, retail drugstores and poultry agriculture. Scroll to fly through 3D scenes: a spinning logo and medical cross, egg clusters, a rotating value orbit, product label slabs and a draggable 3D photo and video gallery, then send a test enquiry. Navy and red design; a 3D remake of a standard business website." />
+<meta name="description" content="Streams Medic and Supply is a Ghanaian business group: Streams Drugstores and Streams Poultry and Agriculture." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root { --navy:#082B70; --navy-d:#051A47; --navy-l:#1b3b86; --red:#E50914; --mist:#F1F5FB; --glass:rgba(5,26,71,.62); }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:Inter,system-ui,sans-serif; color:#fff; background:radial-gradient(120% 90% at 70% 10%, #0f3a8f 0%, #082B70 38%, #051A47 100%) fixed; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,.display { font-family:"Plus Jakarta Sans",Inter,sans-serif; letter-spacing:-.01em; margin:0; }
+  a { color:inherit; }
+  #gl { position:fixed; inset:0; width:100%; height:100%; z-index:0; display:block; touch-action:pan-y; }
+  .no-gl #gl { display:none; }
+
+  /* header */
+  header.top { position:fixed; top:0; left:0; right:0; z-index:30; display:flex; align-items:center; justify-content:space-between; padding:10px 5vw; background:linear-gradient(#051A47ee,#051A4700); }
+  .logo-pill { background:#fff; border-radius:12px; padding:5px 10px; display:flex; }
+  .logo-pill img { height:42px; width:auto; display:block; }
+  nav.main { display:flex; align-items:center; gap:2px; }
+  nav.main a { text-decoration:none; font-size:14px; font-weight:600; padding:8px 11px; border-radius:8px; color:#dbe6ff; }
+  nav.main a:hover { color:#fff; background:rgba(255,255,255,.1); }
+  .btn { display:inline-flex; align-items:center; gap:8px; border:0; cursor:pointer; text-decoration:none; font:700 15px Inter,sans-serif; padding:13px 22px; border-radius:12px; transition:transform .15s, box-shadow .15s; }
+  .btn:hover { transform:translateY(-2px); }
+  .btn-red { background:var(--red); color:#fff; box-shadow:0 8px 24px -8px rgba(229,9,20,.8); }
+  .btn-ghost { background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.35); backdrop-filter:blur(6px); }
+  nav.main .btn { margin-left:8px; padding:9px 16px; font-size:14px; color:#fff; }
+  .burger { display:none; background:rgba(255,255,255,.12); color:#fff; border:0; border-radius:10px; width:44px; height:44px; font-size:22px; cursor:pointer; }
+
+  /* dots */
+  .dots { position:fixed; right:14px; top:50%; transform:translateY(-50%); z-index:25; display:flex; flex-direction:column; gap:12px; }
+  .dots a { width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.35); display:block; transition:.25s; }
+  .dots a.on { background:var(--red); transform:scale(1.5); }
+
+  /* sections */
+  main { position:relative; z-index:1; pointer-events:none; }
+  main section { min-height:100vh; min-height:100svh; display:flex; align-items:center; padding:110px 6vw 70px; }
+  main section.right { justify-content:flex-end; }
+  main section.bottom { align-items:flex-end; }
+  main section.col { flex-direction:column; align-items:stretch; justify-content:space-between; }
+  .panel { pointer-events:auto; width:min(560px,100%); background:var(--glass); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.14); border-radius:22px; padding:30px; box-shadow:0 30px 60px -30px rgba(0,0,0,.6); }
+  .panel.wide { width:min(1100px,100%); margin:0 auto; }
+  .eyebrow { font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#ff8b92; margin:0 0 10px; }
+  h1 { font-size:clamp(34px,5vw,60px); font-weight:800; line-height:1.08; }
+  h2 { font-size:clamp(26px,3.4vw,40px); font-weight:800; line-height:1.15; }
+  h3 { font-size:20px; font-weight:700; }
+  p { line-height:1.65; color:#d5e2ff; margin:12px 0 0; }
+  .lead { font-size:18px; }
+  .row { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:26px; padding-top:20px; border-top:1px solid rgba(255,255,255,.2); text-align:center; }
+  .stats b { display:block; font:800 30px "Plus Jakarta Sans",sans-serif; }
+  .stats span { font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:#b9ccf7; }
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:22px; }
+  .card { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); border-radius:18px; padding:22px; }
+  .card h3 { display:flex; align-items:center; gap:10px; }
+  .badge { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; background:var(--red); border-radius:999px; padding:4px 10px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; padding:0; list-style:none; }
+  .chips li { font-size:13px; font-weight:600; background:rgba(255,255,255,.12); border-radius:999px; padding:6px 12px; }
+  .small { font-size:12.5px; color:#a9bef0; }
+  ul.tick { list-style:none; padding:0; margin:14px 0 0; }
+  ul.tick li { padding:6px 0 6px 26px; position:relative; color:#d5e2ff; line-height:1.5; }
+  ul.tick li::before { content:""; position:absolute; left:2px; top:13px; width:12px; height:12px; border-radius:50%; background:var(--red); box-shadow:0 0 0 4px rgba(229,9,20,.25); }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:18px; }
+  .hint { text-align:center; color:#cfe0ff; font-size:13px; letter-spacing:.06em; }
+  .hint .row { justify-content:center; margin-top:12px; pointer-events:auto; }
+  .gal-head { pointer-events:auto; width:min(640px,100%); margin:0 auto; text-align:center; }
+  .fallback { display:none; width:100%; border-radius:16px; margin-top:16px; }
+  .no-gl .fallback { display:block; }
+
+  /* form */
+  form { margin-top:16px; display:grid; gap:12px; }
+  .f2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  label { font-size:13px; font-weight:600; color:#dbe6ff; display:block; margin-bottom:5px; }
+  input, select, textarea { width:100%; font:500 15px Inter,sans-serif; color:#0b1b3d; background:#fff; border:2px solid transparent; border-radius:10px; padding:11px 12px; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--red); }
+  input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color:#ff5a63; }
+  .err { color:#ffb3b8; font-size:12.5px; margin:4px 0 0; }
+  .hp { position:absolute; left:-9999px; }
+  .ok { text-align:center; padding:20px 4px; }
+  .ok .tick-big { font-size:46px; }
+  .contact-lines a { text-decoration:none; font-weight:600; }
+  .wa { position:fixed; right:16px; bottom:16px; z-index:35; background:#25D366; color:#fff; font:700 14px Inter,sans-serif; padding:12px 16px; border-radius:999px; text-decoration:none; box-shadow:0 10px 24px -8px rgba(0,0,0,.6); }
+  footer { position:relative; z-index:1; text-align:center; padding:22px; font-size:12px; color:#a9bef0; background:#051A47; }
+
+  /* lightbox */
+  #lb { position:fixed; inset:0; z-index:60; background:rgba(3,12,35,.92); display:none; align-items:center; justify-content:center; flex-direction:column; padding:20px; }
+  #lb.on { display:flex; }
+  #lb img, #lb video { max-width:92vw; max-height:78vh; border-radius:14px; background:#000; }
+  #lb p { text-align:center; }
+  #lb button { position:absolute; top:16px; right:16px; width:46px; height:46px; border-radius:50%; border:0; font-size:22px; cursor:pointer; }
+
+  @media (max-width:900px) {
+    nav.main { position:fixed; top:64px; left:12px; right:12px; background:#051A47f2; border:1px solid rgba(255,255,255,.15); border-radius:16px; padding:10px; flex-direction:column; align-items:stretch; display:none; }
+    nav.main.open { display:flex; }
+    nav.main a { padding:12px; }
+    .burger { display:block; }
+    .dots { display:none; }
+    main section { padding:44vh 16px 60px; padding-top:44svh; align-items:flex-start; }
+    main section.col { align-items:stretch; padding-top:84px; }
+    .stats { margin-top:18px; padding-top:14px; }
+    .panel { padding:22px; }
+    .cards, .two, .f2 { grid-template-columns:1fr; }
+    .stats b { font-size:24px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="logo-pill" href="#home" aria-label="Streams Medic and Supply home"><img src="./media/logo.webp" alt="Streams Medic and Supply" width="120" height="42" /></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav class="main" id="nav" aria-label="Main">
+    <a href="#home">Home</a><a href="#divisions">Divisions</a><a href="#about">About</a><a href="#founder">Founder</a><a href="#products">Products</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+    <a class="btn btn-red" href="#contact">Make an enquiry</a>
+  </nav>
+</header>
+<nav class="dots" id="dots" aria-hidden="true"></nav>
+
+<main id="main">
+  <!-- 0 HERO -->
+  <section id="home" data-title="Home">
+    <div class="panel">
+      <p class="eyebrow">A diversified Ghanaian business</p>
+      <h1>Connecting Healthcare, Supply and Agriculture.</h1>
+      <p class="lead">Streams Medic and Supply brings together retail drugstores and poultry production under one trusted Ghanaian business.</p>
+      <div class="row"><a class="btn btn-red" href="#divisions">Explore our divisions</a><a class="btn btn-ghost" href="#contact">Make an enquiry</a></div>
+      <div class="stats"><div><b>1</b><span>Parent company</span></div><div><b>2</b><span>Business divisions</span></div><div><b>GH</b><span>Based in Ghana</span></div></div>
+    </div>
+  </section>
+
+  <!-- 1 DIVISIONS -->
+  <section id="divisions" class="bottom" data-title="Divisions">
+    <div class="panel wide">
+      <p class="eyebrow">One company. Two divisions.</p>
+      <h2>A parent company with two distinct businesses</h2>
+      <p>Each division has its own focus and customers, supported by one standard of quality, reliability and professionalism.</p>
+      <div class="cards">
+        <article class="card">
+          <h3><span class="badge">Division 1</span> Streams Drugstores</h3>
+          <p>A growing network of retail drugstore branches, bringing dependable pharmaceutical retail closer to our customers.</p>
+          <ul class="chips"><li>Pharmaceuticals</li><li>Medical consumables</li><li>Medical equipment</li></ul>
+          <p class="small">Branch directory and product catalogue coming soon. Availability is confirmed by our team on enquiry; prices are not published online.</p>
+          <div class="row" style="margin-top:14px"><button class="btn btn-red" data-enquire="drugstore">Drugstore enquiry</button></div>
+        </article>
+        <article class="card">
+          <h3><span class="badge">Division 2</span> Poultry &amp; Agriculture</h3>
+          <p>Broiler and layer poultry farming, egg production, hygienically packaged dressed chicken and poultry feed, from farm to customer.</p>
+          <ul class="chips"><li>Broiler production</li><li>Layer production</li><li>Egg production</li><li>Poultry feed</li></ul>
+          <div class="row" style="margin-top:14px"><button class="btn btn-red" data-enquire="poultry_products">Poultry enquiry</button><button class="btn btn-ghost" data-enquire="egg_supply">Egg supply</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 ABOUT -->
+  <section id="about" class="right" data-title="About">
+    <div class="panel">
+      <p class="eyebrow">About us</p>
+      <h2>A diversified Ghanaian business built for the long term</h2>
+      <p>Streams Medic and Supply is a privately owned Ghanaian business group operating retail drugstores and poultry agriculture, organised as one parent company with two business divisions.</p>
+      <div class="two">
+        <div><h3>Our mission</h3><p>To provide reliable pharmaceutical products, quality medical supplies and sustainable agricultural products through efficient operations and customer-focused services.</p></div>
+        <div><h3>Our vision</h3><p>To become a trusted diversified business group in Ghana and international markets.</p></div>
+      </div>
+      <h3 style="margin-top:22px">Where we are heading</h3>
+      <ul class="tick">
+        <li>Serve the public with dependable pharmaceutical and healthcare products through our drugstores.</li>
+        <li>Build a well-run network of Streams Drugstores.</li>
+        <li>Produce and supply hygienically prepared poultry products from our own farm.</li>
+        <li>Grow steadily, with the structure in place to expand beyond Ghana in future.</li>
+      </ul>
+      <h3 style="margin-top:22px">Our core values</h3>
+      <ul class="chips"><li>Integrity</li><li>Quality</li><li>Reliability</li><li>Professionalism</li><li>Customer satisfaction</li><li>Innovation</li><li>Sustainable growth</li></ul>
+    </div>
+  </section>
+
+  <!-- 3 FOUNDER -->
+  <section id="founder" class="right" data-title="Founder">
+    <div class="panel">
+      <p class="eyebrow">Meet our founder</p>
+      <h2>Frank Dumenu Senyo</h2>
+      <p style="color:#ff8b92;font-weight:700;margin-top:6px">Founder and Chief Executive Officer</p>
+      <p class="lead">Frank Dumenu Senyo founded and leads Streams Medic and Supply. As Chief Executive Officer he oversees the direction of the company across healthcare, retail pharmacy and agricultural activities.</p>
+      <p>Streams Medic and Supply is a privately owned, owner-led business. Under his leadership the company is organised as a parent company with two divisions: retail drugstores and poultry agriculture.</p>
+      <img class="fallback" src="./media/founder.webp" alt="Frank Dumenu Senyo" />
+    </div>
+  </section>
+
+  <!-- 4 PRODUCTS -->
+  <section id="products" data-title="Products">
+    <div class="panel">
+      <p class="eyebrow">Poultry products</p>
+      <h2>Stream&rsquo;s Farms products</h2>
+      <p>Freshly prepared from the farm and frozen for consumption. Packaged under strictly hygienic condition.</p>
+      <div class="two">
+        <div class="card"><h3>Stream&rsquo;s Farms SOFT</h3><p class="small">Dressed chicken · Available on request</p><div class="row" style="margin-top:12px"><button class="btn btn-red" data-enquire="poultry_products" data-product="Stream's Farms SOFT">Enquire</button></div></div>
+        <div class="card"><h3>Stream&rsquo;s Farms HARD</h3><p class="small">Dressed chicken · Available on request</p><div class="row" style="margin-top:12px"><button class="btn btn-red" data-enquire="poultry_products" data-product="Stream's Farms HARD">Enquire</button></div></div>
+      </div>
+      <p class="small" style="margin-top:16px">Orders and enquiries: <a href="tel:+233542581576">+233 54 258 1576</a> · <a href="tel:+233593370955">+233 59 337 0955</a></p>
+      <img class="fallback" src="./media/label-soft.webp" alt="Stream's Farms SOFT label" />
+    </div>
+  </section>
+
+  <!-- 5 GALLERY -->
+  <section id="gallery" class="col" data-title="Gallery">
+    <div class="panel gal-head">
+      <p class="eyebrow">On the farm</p>
+      <h2>See our operation</h2>
+    </div>
+    <div class="hint">Drag to spin the ring · tap a photo or video to open it
+      <div class="row"><button class="btn btn-ghost" id="prev">&larr; Prev</button><button class="btn btn-ghost" id="next">Next &rarr;</button></div>
+    </div>
+  </section>
+
+  <!-- 6 CONTACT -->
+  <section id="contact" class="right" data-title="Contact">
+    <div class="panel" id="formPanel">
+      <p class="eyebrow">Get in touch</p>
+      <h2>Let&rsquo;s work together</h2>
+      <p>Customers, retailers and partners are welcome to get in touch about our drugstores, poultry products or partnerships.</p>
+      <p class="contact-lines"><a href="tel:+233542581576">+233 54 258 1576</a> · <a href="tel:+233593370955">+233 59 337 0955</a> · <a href="https://wa.me/233542581576" target="_blank" rel="noreferrer">Chat on WhatsApp</a> · Ghana</p>
+      <form id="enq" novalidate>
+        <div class="f2">
+          <div><label for="e-name">Full name *</label><input id="e-name" autocomplete="name" /><p class="err" id="er-name"></p></div>
+          <div><label for="e-email">Email address *</label><input id="e-email" type="email" autocomplete="email" /><p class="err" id="er-email"></p></div>
+          <div><label for="e-phone">Phone number</label><input id="e-phone" type="tel" autocomplete="tel" placeholder="+233 …" /><p class="err" id="er-phone"></p></div>
+          <div><label for="e-org">Business or organisation</label><input id="e-org" autocomplete="organization" /></div>
+        </div>
+        <div><label for="e-interest">Area of interest *</label>
+          <select id="e-interest"><option value="">Select an option…</option><option value="drugstore">Drugstore enquiries</option><option value="poultry_products">Poultry products</option><option value="egg_supply">Egg supply</option><option value="poultry_feed">Poultry feed</option><option value="general">General business enquiry</option></select><p class="err" id="er-interest"></p></div>
+        <div><label for="e-msg">Your enquiry *</label><textarea id="e-msg" rows="4"></textarea><p class="err" id="er-msg"></p></div>
+        <div class="hp" aria-hidden="true"><label for="e-website">Website</label><input id="e-website" tabindex="-1" autocomplete="off" /></div>
+        <button class="btn btn-red" type="submit">Prepare enquiry</button>
+        <p class="small" style="margin:0">We use your details only to respond to your enquiry. Pharmaceutical products are regulated in Ghana by the Food and Drugs Authority (FDA) and the Pharmacy Council. This website does not sell medicines online; enquiries here are requests for information, not orders.</p>
+      </form>
+      <div class="ok" id="ok" hidden role="status">
+        <div class="tick-big">✅</div>
+        <h3>Thank you, your enquiry is ready.</h3>
+        <p>Tap below to send it to our team on WhatsApp for the fastest response, or call us on the numbers above.</p>
+        <div class="row" style="justify-content:center"><a class="btn btn-red" id="wa-send" target="_blank" rel="noreferrer" href="#">Send on WhatsApp</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© <span id="yr"></span> Streams Medic and Supply. All rights reserved.</footer>
+<a class="wa" href="https://wa.me/233542581576?text=Hello%20Streams%20Medic%20and%20Supply%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp">WhatsApp</a>
+
+<div id="lb" role="dialog" aria-modal="true"><button id="lb-x" aria-label="Close">✕</button><div id="lb-body"></div><p id="lb-cap"></p></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ---------- UI (works with or without WebGL) ---------- */
+const burger = document.getElementById('burger'), nav = document.getElementById('nav');
+burger.onclick = () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); };
+nav.addEventListener('click', e => { if (e.target.closest('a')) nav.classList.remove('open'); });
+
+const form = document.getElementById('enq');
+const $ = id => document.getElementById(id);
+const INTERESTS = { drugstore:'Drugstore enquiries', poultry_products:'Poultry products', egg_supply:'Egg supply', poultry_feed:'Poultry feed', general:'General business enquiry' };
+document.querySelectorAll('[data-enquire]').forEach(b => b.addEventListener('click', () => {
+  const sel = $('e-interest'); sel.value = b.dataset.enquire; sel.dispatchEvent(new Event('input', { bubbles:true }));
+  if (b.dataset.product) { const m = $('e-msg'); m.value = 'I would like to enquire about ' + b.dataset.product + '.'; m.dispatchEvent(new Event('input', { bubbles:true })); }
+  $('ok').hidden = true; form.hidden = false;
+  document.getElementById('contact').scrollIntoView({ behavior:'smooth' });
+}));
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  if ($('e-website').value) { return; }
+  const v = { name:$('e-name').value.trim(), email:$('e-email').value.trim(), phone:$('e-phone').value.trim(), org:$('e-org').value.trim(), interest:$('e-interest').value, msg:$('e-msg').value.trim() };
+  const er = {};
+  if (v.name.length < 2) er.name = 'Please enter your name.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) er.email = 'Please enter a valid email address.';
+  if (v.phone && !/^[+\d][\d\s()-]{6,}$/.test(v.phone)) er.phone = 'Please enter a valid phone number.';
+  if (!v.interest) er.interest = 'Please choose an area of interest.';
+  if (v.msg.length < 10) er.msg = 'Please tell us a little more (at least 10 characters).';
+  for (const k of ['name','email','phone','interest','msg']) { $('er-'+k).textContent = er[k] || ''; $('e-'+k).setAttribute('aria-invalid', !!er[k]); }
+  if (Object.keys(er).length) return;
+  const text = `Hello Streams Medic and Supply,\nName: ${v.name}\nEmail: ${v.email}${v.phone ? '\nPhone: ' + v.phone : ''}${v.org ? '\nOrganisation: ' + v.org : ''}\nInterest: ${INTERESTS[v.interest]}\n\n${v.msg}`;
+  $('wa-send').href = 'https://wa.me/233542581576?text=' + encodeURIComponent(text);
+  form.hidden = true; $('ok').hidden = false;
+});
+
+/* lightbox */
+const lb = $('lb');
+function openLightbox(item) {
+  const body = $('lb-body'); body.innerHTML = '';
+  let el;
+  if (item.type === 'video') { el = document.createElement('video'); el.src = item.src; el.controls = true; el.autoplay = true; el.playsInline = true; }
+  else { el = document.createElement('img'); el.src = item.src; el.alt = item.caption; }
+  body.appendChild(el); $('lb-cap').textContent = item.caption; lb.classList.add('on');
+}
+function closeLightbox() { lb.classList.remove('on'); $('lb-body').innerHTML = ''; }
+$('lb-x').onclick = closeLightbox; lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+/* ---------- 3D ---------- */
+const mobileQ = matchMedia('(max-width:900px)');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas = $('gl');
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobileQ.matches, alpha: true, powerPreference: 'high-performance' }); }
+catch (err) { document.body.classList.add('no-gl'); }
+if (renderer) start();
+
+function start() {
+  const GAP = 46, CAM_D = 18;
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 400);
+
+  scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x0a1a45, 1.5));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.6); sun.position.set(6, 10, 12); scene.add(sun);
+  const rim = new THREE.DirectionalLight(0xff5560, 1.4); rim.position.set(-8, -2, -6); scene.add(rim);
+
+  const secs = [...document.querySelectorAll('main > section')];
+  const N = secs.length;
+  const stages = secs.map((_, i) => { const g = new THREE.Group(); g.position.z = -i * GAP; scene.add(g); const a = new THREE.Group(); g.add(a); g.userData.anchor = a; return g; });
+  const A = stages.map(s => s.userData.anchor);
+
+  /* materials & helpers */
+  const RED = new THREE.MeshStandardMaterial({ color: 0xE50914, roughness: .32, metalness: .15 });
+  const WHITE = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .4 });
+  const CREAM = new THREE.MeshStandardMaterial({ color: 0xf4e6cf, roughness: .55 });
+  const BROWN = new THREE.MeshStandardMaterial({ color: 0xc99a6b, roughness: .55 });
+  const loader = new THREE.TextureLoader();
+  const tex = (src, cb) => loader.load(src, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; cb && cb(t); });
+
+  function eggGeo() {
+    const g = new THREE.SphereGeometry(.5, 40, 28), p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = y > 0 ? 1 - .18 * y : 1; p.setXYZ(i, x * .8 * k, y * 1.12, z * .8 * k); }
+    g.computeVertexNormals(); return g;
+  }
+  function crossGeo(s = 1, d = .5) {
+    const a = s * .36, b = s, sh = new THREE.Shape();
+    const pts = [[-a,-b],[a,-b],[a,-a],[b,-a],[b,a],[a,a],[a,b],[-a,b],[-a,a],[-b,a],[-b,-a],[-a,-a]];
+    sh.moveTo(...pts[0]); pts.slice(1).forEach(p => sh.lineTo(...p)); sh.closePath();
+    const g = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelThickness: .12, bevelSize: .12, bevelSegments: 4 }); g.center(); return g;
+  }
+  const EGG = eggGeo(), CAP = new THREE.CapsuleGeometry(.22, .6, 8, 16);
+
+  function imagePlane(src, h, side = THREE.FrontSide) {
+    const mat = new THREE.MeshBasicMaterial({ color: 0x1b3b86, side });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
+    m.scale.set(h * .75, h, 1);
+    tex(src, t => { mat.map = t; mat.color.set(0xffffff); mat.needsUpdate = true; m.scale.set(h * t.image.width / t.image.height, h, 1); });
+    return m;
+  }
+  function orbit(count, R, mats) {
+    const g = new THREE.Group();
+    for (let i = 0; i < count; i++) {
+      const isEgg = i % 2 === 1;
+      const m = new THREE.Mesh(isEgg ? EGG : CAP, isEgg ? (i % 4 === 1 ? CREAM : BROWN) : (i % 4 === 0 ? RED : WHITE));
+      const th = i / count * Math.PI * 2;
+      m.position.set(Math.cos(th) * R, Math.sin(th) * R, 0);
+      m.rotation.z = th; m.userData.spin = .5 + (i % 3) * .25;
+      g.add(m);
+    }
+    return g;
+  }
+
+  /* particles */
+  {
+    const n = mobileQ.matches ? 500 : 1100, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), c1 = new THREE.Color(0xffffff), c2 = new THREE.Color(0xff5560);
+    for (let i = 0; i < n; i++) {
+      pos.set([(Math.random() - .5) * 90, (Math.random() - .5) * 50, 25 - Math.random() * (GAP * N + 40)], i * 3);
+      (Math.random() < .2 ? c2 : c1).toArray(col, i * 3);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, '#fff'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+    scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: .45, map: new THREE.CanvasTexture(c), vertexColors: true, transparent: true, opacity: .8, depthWrite: false, blending: THREE.AdditiveBlending })));
+  }
+
+  /* 0 HERO: logo disc, ring, orbiting pills and eggs */
+  const hero = { disc: new THREE.Group(), ring: orbit(14, 5.8) };
+  { const base = new THREE.Mesh(new THREE.CircleGeometry(3.3, 64), new THREE.MeshBasicMaterial({ color: 0xffffff })); hero.disc.add(base);
+    const logo = imagePlane('./media/logo.webp', 1.9); logo.position.z = .02; hero.disc.add(logo);
+    const halo = new THREE.Mesh(new THREE.TorusGeometry(3.6, .06, 16, 100), new THREE.MeshBasicMaterial({ color: 0xE50914 })); hero.disc.add(halo);
+    hero.ring.rotation.x = 1.05; A[0].add(hero.disc, hero.ring);
+    const mini = new THREE.Mesh(crossGeo(.9, .35), RED); mini.position.set(-4.6, 3.2, 1); A[0].add(mini); hero.mini = mini; }
+
+  /* 1 DIVISIONS: cross + pills, eggs cluster */
+  const div = { cross: new THREE.Mesh(crossGeo(2, .8), RED), pills: orbit(8, 3.6), eggs: new THREE.Group() };
+  { div.cross.position.x = -6.5; div.pills.position.x = -6.5; div.pills.rotation.x = 1.2;
+    [[0,0,0,2.4,CREAM],[1.5,-.9,.6,2,BROWN],[-1.5,-.8,.4,2.1,CREAM],[.7,1.6,-.4,1.9,BROWN],[-.9,1.5,.3,1.8,CREAM]].forEach(([x, y, z, s, m], i) => { const e = new THREE.Mesh(EGG, m); e.position.set(x, y, z); e.scale.setScalar(s); e.rotation.z = (i - 2) * .3; e.userData.p = i; div.eggs.add(e); });
+    div.eggs.position.x = 6.5; A[1].add(div.cross, div.pills, div.eggs); }
+
+  /* 2 ABOUT: wire globe + value labels */
+  const about = { globe: new THREE.Group(), labels: new THREE.Group() };
+  { about.globe.add(new THREE.Mesh(new THREE.IcosahedronGeometry(3.4, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: .35 })));
+    about.globe.add(new THREE.Mesh(new THREE.SphereGeometry(2.4, 32, 24), new THREE.MeshStandardMaterial({ color: 0x1b3b86, roughness: .3, metalness: .3, emissive: 0x0a2a70 })));
+    const mk = new THREE.Mesh(crossGeo(.9, .4), RED); about.globe.add(mk); about.mk = mk;
+    const vals = ['Integrity','Quality','Reliability','Professionalism','Customer satisfaction','Innovation','Sustainable growth'];
+    const draws = [];
+    vals.forEach((t, i) => {
+      const c = document.createElement('canvas'); c.width = 640; c.height = 128; const cx = c.getContext('2d');
+      const draw = () => { cx.clearRect(0, 0, 640, 128); cx.fillStyle = 'rgba(255,255,255,.96)'; cx.beginPath(); cx.roundRect(4, 14, 632, 100, 50); cx.fill(); cx.fillStyle = '#082B70'; cx.font = '700 52px "Plus Jakarta Sans", Inter, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(t, 320, 66); };
+      draw(); const ct = new THREE.CanvasTexture(c); ct.colorSpace = THREE.SRGBColorSpace; draws.push(() => { draw(); ct.needsUpdate = true; });
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: ct, transparent: true })); s.scale.set(3.4, .68, 1);
+      const th = i / vals.length * Math.PI * 2; s.position.set(Math.cos(th) * 5, Math.sin(i * 1.7) * 1.6, Math.sin(th) * 5); about.labels.add(s);
+    });
+    document.fonts && document.fonts.ready.then(() => draws.forEach(f => f()));
+    A[2].add(about.globe, about.labels); }
+
+  /* 3 FOUNDER: framed portrait */
+  const fnd = { g: new THREE.Group() };
+  { const back = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xE50914 })); back.scale.set(5.6, 7.4, 1); back.position.set(.45, -.45, -.15);
+    const photo = imagePlane('./media/founder.webp', 7.2); fnd.photo = photo;
+    const side = imagePlane('./media/people-2.webp', 3); side.position.set(4.4, -3.2, 1.2); fnd.side = side;
+    fnd.g.add(back, photo, side); A[3].add(fnd.g); }
+
+  /* 4 PRODUCTS: label slabs */
+  const prod = { slabs: [] };
+  ['label-soft', 'label-hard'].forEach((n, i) => {
+    const front = new THREE.MeshStandardMaterial({ color: 0x1b3b86, roughness: .5 }), side = new THREE.MeshStandardMaterial({ color: 0xf2f2f2, roughness: .6 });
+    const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), [side, side, side, side, front, front]); m.scale.set(4, 5, .25);
+    tex(`./media/${n}.webp`, t => { front.map = t; front.color.set(0xffffff); front.needsUpdate = true; m.scale.set(5.2 * t.image.width / t.image.height, 5.2, .25); });
+    m.position.set(i ? 3.4 : -3.2, i ? -.4 : .4, i ? -1 : 1); m.userData.i = i; prod.slabs.push(m); A[4].add(m);
+  });
+  { const e = orbit(10, 7.2); e.rotation.x = .5; prod.ring = e; A[4].add(e); }
+
+  /* 5 GALLERY: 3D ring */
+  const ITEMS = [
+    ['layers.webp', 'image', 'Layer hens feeding on the farm'], ['farm-3.mp4', 'video', 'Farm video: layer house', 'farm-3.jpg'],
+    ['broilers.webp', 'image', 'Broilers in the grow-out house'], ['house-1.webp', 'image', 'Broiler house: birds feeding'],
+    ['people-1.webp', 'image', 'Frank Dumenu Senyo, Founder and CEO'], ['farm-4.mp4', 'video', 'Farm video: broiler house', 'farm-4.jpg'],
+    ['house-2.webp', 'image', 'Broiler house: feeders and drinkers'], ['chicks-1.webp', 'image', 'Young chicks on the farm'],
+    ['people-2.webp', 'image', 'Frank Dumenu Senyo, Founder and CEO, in the pharmacy'], ['house-3.webp', 'image', 'Broiler house: grow-out pen'],
+    ['chicks-2.webp', 'image', 'Young chicks feeding and drinking'], ['house-4.webp', 'image', 'Broiler house: feeding lines']
+  ].map(([f, type, caption, poster]) => ({ src: './media/' + f, type, caption, poster: poster && './media/' + poster }));
+  const gal = { ring: new THREE.Group(), vel: 0, drag: false, videos: [] };
+  let R = 8.5, H = 3.2;
+  ITEMS.forEach((it, i) => {
+    const m = imagePlane(it.poster || it.src, H); m.userData.item = it;
+    const th = i / ITEMS.length * Math.PI * 2; m.userData.th = th; m.position.set(Math.sin(th) * R, 0, Math.cos(th) * R); m.rotation.y = th;
+    if (it.type === 'video') gal.videos.push(m);
+    gal.ring.add(m);
+  });
+  A[5].add(gal.ring);
+
+  const vids = [];
+  function ensureVideos(near) {
+    gal.videos.forEach(m => {
+      if (!m.userData.vid) {
+        if (!near) return;
+        const v = document.createElement('video'); v.src = m.userData.item.src; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+        const vt = new THREE.VideoTexture(v); vt.colorSpace = THREE.SRGBColorSpace; m.userData.vid = v; m.userData.vt = vt;
+        v.addEventListener('loadeddata', () => { m.material.map = vt; m.material.needsUpdate = true; });
+      }
+      const v = m.userData.vid;
+      if (near && v.paused) v.play().catch(() => {}); else if (!near && !v.paused) v.pause();
+    });
+  }
+
+  /* 6 CONTACT */
+  const con = { g: new THREE.Group() };
+  { const t = new THREE.Mesh(new THREE.TorusGeometry(3.4, .12, 24, 120), new THREE.MeshStandardMaterial({ color: 0xE50914, emissive: 0x880008, roughness: .3 }));
+    const c = new THREE.Mesh(crossGeo(1.5, .6), RED); const o = orbit(12, 5.4); o.rotation.x = 1.1;
+    con.g.add(t, c, o); con.t = t; con.c = c; con.o = o; A[6].add(con.g); }
+
+  /* layout, resize, scroll mapping */
+  let tops = [];
+  function layout() {
+    const m = mobileQ.matches, vw = innerWidth, vh = innerHeight;
+    camera.aspect = vw / vh; camera.fov = m ? 62 : 50; camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, m ? 1.75 : 2)); renderer.setSize(vw, vh, false);
+    const X = m ? 0 : 1, Y = m ? 5.8 : 0;
+    A[0].position.set(5.2 * X, Y + (m ? 1.4 : 0), 0); A[0].scale.setScalar(m ? .42 : 1);
+    A[1].position.set(0, m ? 6.4 : 5.4, 0); A[1].scale.setScalar(m ? .5 : .75);
+    A[2].position.set(-6.2 * X, Y, 0); A[2].scale.setScalar(m ? .5 : 1);
+    A[3].position.set(-4.8 * X, Y, 0); A[3].scale.setScalar(m ? .42 : 1);
+    A[4].position.set(4.6 * X, Y, 0); A[4].scale.setScalar(m ? .42 : 1);
+    A[5].position.set(0, m ? -.4 : -1.2, 0); A[5].scale.setScalar(m ? .62 : 1);
+    A[6].position.set(-5.6 * X, Y, 0); A[6].scale.setScalar(m ? .5 : .9);
+    tops = secs.map(s => s.getBoundingClientRect().top + scrollY);
+  }
+  addEventListener('resize', layout); new ResizeObserver(layout).observe(document.body); layout();
+  mobileQ.addEventListener && mobileQ.addEventListener('change', layout);
+
+  const smooth = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+  function targetF() {
+    const vh = innerHeight, yc = scrollY + vh / 2, w = vh * .3;
+    for (let j = 1; j < N; j++) { const b = tops[j]; if (yc > b - w && yc < b + w) return (j - 1) + smooth((yc - (b - w)) / (2 * w)); }
+    let idx = 0; for (let i = 0; i < N; i++) if (yc >= tops[i]) idx = i; return idx;
+  }
+
+  /* dots */
+  const dotsEl = $('dots'); secs.forEach(s => { const a = document.createElement('a'); a.href = '#' + s.id; a.title = s.dataset.title; dotsEl.appendChild(a); });
+  const dotEls = [...dotsEl.children];
+
+  /* pointer */
+  const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener('pointermove', e => { ptr.tx = (e.clientX / innerWidth - .5) * 2; ptr.ty = (e.clientY / innerHeight - .5) * 2; });
+  let down = null;
+  canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, moved: 0 }; });
+  addEventListener('pointermove', e => { if (down && Math.abs(f - 5) < .6) { const dx = e.clientX - down.x; down.moved += Math.abs(dx) + Math.abs(e.clientY - down.y); down.x = e.clientX; down.y = e.clientY; gal.vel += dx * .0016; } });
+  addEventListener('pointerup', e => {
+    if (!down) return; const was = down; down = null;
+    if (was.moved < 8 && e.target === canvas && Math.abs(f - 5) < .5) {
+      const r = new THREE.Raycaster(), v = new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+      r.setFromCamera(v, camera); const hit = r.intersectObjects(gal.ring.children, false)[0];
+      if (hit && hit.object.userData.item) openLightbox(hit.object.userData.item);
+    }
+  });
+  $('prev').onclick = () => { gal.vel -= .05; }; $('next').onclick = () => { gal.vel += .05; };
+
+  /* loop */
+  const clock = new THREE.Clock(); let f = 0;
+  const sp = reduce ? .2 : 1;
+  function frame() {
+    const t = clock.getElapsedTime();
+    const tf = targetF(); f += (tf - f) * (reduce ? 1 : .09);
+    ptr.x += (ptr.tx - ptr.x) * .05; ptr.y += (ptr.ty - ptr.y) * .05;
+    camera.position.set(ptr.x * 1.4, 1 - ptr.y * .9, -f * GAP + CAM_D);
+    camera.lookAt(ptr.x * .6, 0, -f * GAP);
+    stages.forEach((s, i) => { s.visible = Math.abs(i - f) < 1; });
+    dotEls.forEach((d, i) => d.classList.toggle('on', i === Math.round(f)));
+
+    // hero
+    hero.ring.rotation.z = t * .25 * sp; hero.ring.children.forEach(c => { c.rotation.x = t * c.userData.spin * sp; });
+    hero.disc.rotation.y = Math.sin(t * .6) * .3 * sp; hero.disc.position.y = Math.sin(t) * .15; hero.mini.rotation.y = t * .8 * sp; hero.mini.position.y = 3.2 + Math.sin(t * 1.3) * .3;
+    // divisions
+    div.cross.rotation.y = t * .6 * sp; div.cross.position.y = Math.sin(t * 1.1) * .25; div.pills.rotation.z = t * .5 * sp; div.pills.children.forEach(c => { c.rotation.x = t * c.userData.spin * sp; });
+    div.eggs.rotation.y = Math.sin(t * .5) * .5 * sp; div.eggs.children.forEach(e => { e.position.y += Math.sin(t * 1.4 + e.userData.p) * .003; e.rotation.y = t * .5 * sp; });
+    // about
+    about.globe.rotation.y = t * .2 * sp; about.mk.rotation.y = -t * .6 * sp; about.labels.rotation.y = -t * .22 * sp;
+    // founder
+    fnd.g.rotation.y = -.25 + ptr.x * .18; fnd.g.rotation.x = ptr.y * .08; fnd.side.position.y = -3.2 + Math.sin(t) * .2;
+    // products
+    prod.slabs.forEach(m => { m.rotation.y = Math.sin(t * .6 + m.userData.i * 2) * .5 * sp + (m.userData.i ? -.2 : .2); m.position.y += Math.sin(t + m.userData.i) * .002; });
+    prod.ring.rotation.z = t * .15 * sp; prod.ring.children.forEach(c => { c.rotation.x = t * c.userData.spin * sp; });
+    // gallery
+    const near = Math.abs(f - 5) < 1.4; ensureVideos(near);
+    if (!down) gal.ring.rotation.y += (near && Math.abs(f - 5) < .6 ? .0016 * sp : 0);
+    gal.ring.rotation.y += gal.vel; gal.vel *= .92;
+    // contact
+    con.t.rotation.x = t * .4 * sp; con.t.rotation.y = t * .3 * sp; con.c.rotation.y = t * .7 * sp; con.o.rotation.z = -t * .3 * sp; con.o.children.forEach(c => { c.rotation.x = t * c.userData.spin * sp; });
+
+    renderer.render(scene, camera);
+  }
+  renderer.setAnimationLoop(frame);
+  document.addEventListener('visibilitychange', () => renderer.setAnimationLoop(document.hidden ? null : frame));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
